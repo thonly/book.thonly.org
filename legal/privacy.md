@@ -1,8 +1,8 @@
 # Privacy policy
 
-Draft of 28 November 2026.
+Draft of 30 November 2026.
 
-This policy covers book.thonly.org, the library page for the books THonly™ gives forward, starting with *Two Singularities*. It is run by the organization that will be named in the final version. **Contact:** miss.aquarius@heartbank.ceo
+This policy covers book.thonly.org, the library page for the books THonly™ gives forward, starting with *Two Singularities*. It is run by Thon Ly, personally. **Contact:** miss.aquarius@heartbank.ceo
 
 ## What this site keeps about you
 
