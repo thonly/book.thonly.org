@@ -10,7 +10,7 @@
 ## 1. What the site is
 
 A **library**: the home of every book Thon Ly publishes, starting with *Two Singularities*, a book published each year on
-7 January from 2027. Each book lives under its own path. The site is for **lay readers**: everything a reader needs to
+7 January from 2028 (moved from 2027 on 2026-12-11: work on the books pauses through 2027, so they can cite a year of real use). Each book lives under its own path. The site is for **lay readers**: everything a reader needs to
 understand the book is on the page, in plain words.
 
 Each edition has **three layers**, and a reader chooses how deep to go:
@@ -252,9 +252,9 @@ One quiet line **after** each chapter and at the end of each edition (and at the
 | M1 | Drawings of every page above at `/demo/` (phase 2; at `demo.thonly.org/book/` since 2026-11-26) | October 2026 |
 | M2 | Clickable prototype at `/demo/` (phase 3; moved with the drawings) | October 2026 |
 | M3 | The pilot run's text rendered through the real templates | November 2026 |
-| M4 | Library, book, method, glossary, privacy, thanks (Stripe + note) — live | by 7 January 2027 |
-| M5 | Edition 1 published — the story, the full debate and the record — with free EPUB and PDF of both | 7 January 2027 |
-| M6 | Printed copies, after an approved proof | 2027 |
+| M4 | Library, book, method, glossary, privacy, thanks (Stripe + note) — live | by 7 January 2028 |
+| M5 | Edition 1 published — the story, the full debate and the record — with free EPUB and PDF of both | 7 January 2028 |
+| M6 | Printed copies, after an approved proof | 2028 |
 | M7 | Khmer, reviewed by a native reader (the landing's Khmer drafted 2026-11-26; its review is owed) | 2027 |
 | M8 | Audiobook and film on YouTube, with Super Thanks and AI disclosure | later |
 

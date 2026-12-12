@@ -140,15 +140,15 @@ LIBRARY = [
          title="Two Singularities", sub="Four Machines, One Question",
          what="Four of the leading AI systems examine one person&rsquo;s life&rsquo;s work, and are asked a question "
               "about the future of humanity.",
-         when="A new edition every 7 January, from 2027.",
+         when="A new edition every 7 January, from 2028.",
          by="Compiled by Miss Aquarius &middot; Foreword by Thon Ly", repo="two-singularities",
-         km=dict(title="ឯកវចនភាពពីរ", cover=[(408, 30, "ឯកវចនភាពពីរ")], edition="បោះពុម្ពឆ្នាំ ២០២៧",
+         km=dict(title="ឯកវចនភាពពីរ", cover=[(408, 30, "ឯកវចនភាពពីរ")], edition="បោះពុម្ពឆ្នាំ ២០២៨",
                  received="AI",
                  note="សៀវភៅទាំងអស់រួមគ្នា៖ ជាសៀវភៅផង និងជាគ្រូផង ក្នុងពេលតែមួយ។",
                  sub="ម៉ាស៊ីនបួន សំណួរមួយ",
                  what="ប្រព័ន្ធ AI ឈានមុខគេចំនួនបួន ពិនិត្យមើលការងារពេញមួយជីវិតរបស់មនុស្សម្នាក់ "
                       "ហើយត្រូវបានសួរសំណួរមួយ អំពីអនាគតរបស់មនុស្សជាតិ។",
-                 when="មានការបោះពុម្ពថ្មី រៀងរាល់ថ្ងៃទី ៧ ខែមករា ចាប់ពីឆ្នាំ ២០២៧។",
+                 when="មានការបោះពុម្ពថ្មី រៀងរាល់ថ្ងៃទី ៧ ខែមករា ចាប់ពីឆ្នាំ ២០២៨។",
                  by="ចងក្រងដោយ Miss Aquarius &middot; អារម្ភកថាដោយ " + NAME_KM)),
 ]
 
@@ -483,7 +483,7 @@ def cover(lang, width=350):
         title = ('<text x="175" y="410" text-anchor="middle" fill="#f3f1f7" '
                  'font-family="Newsreader,Georgia,serif" font-size="34">Two Singularities</text>')
         edition = ('<text x="175" y="440" text-anchor="middle" fill="#a29eab" '
-                   'font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2">EDITION 2027</text>')
+                   'font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2">EDITION 2028</text>')
     return ('<svg class="cover" viewBox="0 0 350 490" width="%d" height="%d" role="img" '
             'aria-label="%s">'
             '<rect width="350" height="490" fill="#14112a"/>'

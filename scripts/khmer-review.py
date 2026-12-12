@@ -70,7 +70,7 @@ FIELDS = [("received", "the book received", "សៀវភៅដែលបាន�
           ("by", "the card's last line", "បន្ទាត់ចុងក្រោយនៃកាត")]
 ORDINAL = ["first", "second", "third", "fourth", "fifth"]
 ORDINAL_KM = ["ទីមួយ", "ទីពីរ", "ទីបី", "ទីបួន", "ទីប្រាំ"]
-ENGLISH_EDITION = "EDITION 2027"   # the English cover's own words (build-site.py cover()), for the one cover entry
+ENGLISH_EDITION = "EDITION 2028"   # the English cover's own words (build-site.py cover()), for the one cover entry
 
 
 def entry(key, en, km, note, note_km):
