@@ -209,7 +209,9 @@ CSS = r"""
   --font-text:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
+:root{--bl-l:inline;--bl-d:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bl-l:none;--bl-d:inline;
   --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
   --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
   --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
@@ -218,6 +220,7 @@ CSS = r"""
   --sample:#e0b04f; --sample-wash:rgba(224,176,79,.10);
 }}
 :root[data-theme="dark"]{
+  --bl-l:none;--bl-d:inline;
   --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
   --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
   --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
@@ -761,7 +764,7 @@ PAGE = """<!doctype html>
 <body>
 <div class="page">
 <main class="lib">
-<div class="top"><a class="home" href="%(home)s">%(site)s</a>%(share)s</div>
+<div class="top"><a class="home" href="%(home)s"><svg class="body-logo" viewBox="3 7 92 84" style="display:inline-block;vertical-align:-.55em;margin-right:.7em;width:2.08em;height:1.9em" aria-hidden="true"><g style="display:var(--bl-l,inline)"><g fill="#0c8fd0"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#0c8fd0" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g><g style="display:var(--bl-d,none)"><g fill="#38bdf8"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g></svg>%(site)s</a>%(share)s</div>
 <p class="share-said" id="share-said" aria-live="polite"></p>
 %(head)s
 <p class="lib-lede">%(lede)s</p>

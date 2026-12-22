@@ -258,7 +258,9 @@
   --font-text:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
+:root{--bl-l:inline;--bl-d:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bl-l:none;--bl-d:inline;
   --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
   --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
   --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
@@ -267,6 +269,7 @@
   --sample:#e0b04f; --sample-wash:rgba(224,176,79,.10);
 }}
 :root[data-theme="dark"]{
+  --bl-l:none;--bl-d:inline;
   --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
   --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
   --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
@@ -475,7 +478,7 @@ html:lang(km) .give .sub{font-style:normal;line-height:1.7}
 <body>
 <div class="page">
 <main class="lib">
-<div class="top"><a class="home" href="/km/">សៀវភៅរបស់ <span class="nw">លី​ ស៊ីវ​ ថូង</span></a><button class="share" id="share" type="button" aria-label="ចែករំលែកទំព័រនេះ"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 11H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>ចែករំលែក</span></button></div>
+<div class="top"><a class="home" href="/km/"><svg class="body-logo" viewBox="3 7 92 84" style="display:inline-block;vertical-align:-.55em;margin-right:.7em;width:2.08em;height:1.9em" aria-hidden="true"><g style="display:var(--bl-l,inline)"><g fill="#0c8fd0"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#0c8fd0" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g><g style="display:var(--bl-d,none)"><g fill="#38bdf8"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g></svg>សៀវភៅរបស់ <span class="nw">លី​ ស៊ីវ​ ថូង</span></a><button class="share" id="share" type="button" aria-label="ចែករំលែកទំព័រនេះ"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 17.5 11H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>ចែករំលែក</span></button></div>
 <p class="share-said" id="share-said" aria-live="polite"></p>
 <div class="lib-head"><img class="lib-portrait" src="/thonly.jpg" alt="លី​ ស៊ីវ​ ថូង ក្នុងរូបភាពដែលកែលម្អដោយ AI" width="104" height="104"><h1 class="lib-h1">បណ្ណាល័យ</h1></div>
 <p class="lib-lede">សៀវភៅប្រាំក្បាលបានសូនជីវិតរបស់ <span class="nw">លី​ ស៊ីវ​ ថូង</span>។ នៅក្បែរសៀវភៅ<span class="nw">នីមួយៗ</span> គឺជាសៀវភៅដែលគាត់ផ្តល់បន្ត។ សៀវភៅ<span class="nw">នីមួយៗ</span>នៅទីនេះ អានបានពេញមួយក្បាល ដោយឥតគិតថ្លៃ។</p>
