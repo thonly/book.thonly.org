@@ -39,7 +39,6 @@ TOP = [("site", "the site's name, top left, and the tab's title", "ឈ្មោ�
        ("received", "the small label above each book received", "ស្លាកតូចនៅពីលើសៀវភៅដែលបានទទួលនីមួយៗ"),
        ("given", "the small label above each book given forward", "ស្លាកតូចនៅពីលើសៀវភៅដែលផ្តល់បន្តនីមួយៗ"),
        ("read_record", "the link at the bottom of each book's card", "តំណនៅខាងក្រោមកាតសៀវភៅនីមួយៗ"),
-       ("placeholder", "the small line under each drawn cover", "បន្ទាត់តូចនៅក្រោមគម្របដែលគូរនីមួយៗ"),
        ("pause", "the button on the drawing at the top: it stops the movement", "ប៊ូតុងនៅលើគំនូរខាងលើ៖ វាបញ្ឈប់ចលនា"),
        ("play", "the same button, once the drawing is stopped", "ប៊ូតុងដដែល ពេលគំនូរឈប់ហើយ")]
 FOOT = [("foot", "the footer's first line", "បន្ទាត់ទីមួយនៃបាតកថា"),

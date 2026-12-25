@@ -170,7 +170,8 @@ async function page(lang, width) {
     const icons = await ev(`Promise.all([...document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]')].map(l => fetch(l.href).then(r => l.getAttribute('href') + ' ' + r.status)))`);
     check(icons.length === 3 && icons.every((x) => / 200$/.test(x)), `three icons resolve (${icons.join(", ")})`);
     const og = await ev(`document.querySelector('meta[property="og:image"]')?.content || ""`);
-    check(/^https:\/\/book\.thonly\.org\/og\.png$/.test(og), `the preview card is an absolute URL`);
+    const card = await ev(`fetch(${JSON.stringify(og.replace("https://book.thonly.org", ""))}).then(r => r.status + ' ' + r.headers.get('content-type'))`);
+    check(/^https:\/\/book\.thonly\.org\/og\.png\?v=\d+$/.test(og) && /^200 image\/png/.test(card), `the preview card is an absolute URL with a version, and it is served (${card})`);
     const alts = await ev(`[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + ' ' + l.href).join(' | ')`);
     check(alts === "en https://book.thonly.org/ | km https://book.thonly.org/km/ | x-default https://book.thonly.org/",
           `hreflang names both pages, English the default`);
@@ -186,6 +187,15 @@ async function page(lang, width) {
     await ev(`document.querySelector('[data-scene]').click(); true`); await sleep(200);
     const m2 = await ev(mv);
     check(m0 > 5 && m1 === 0 && m2 > 5 && said0 !== said1, `the scene moves, ${said0} stops everything, ${said1} starts it again (${m0} · ${m1} · ${m2})`);
+    // every card moves: each windowsill and each cover, once it is on the screen
+    const asleep = [];
+    for (const [kind, n] of [[".recv", 5], [".give", 5]]) for (let i = 0; i < n; i++) {
+        await ev(`document.querySelectorAll('${kind}')[${i}].scrollIntoView({block:'center'}); true`); await sleep(120);
+        const k = await ev(`(() => { const c = document.querySelectorAll('${kind}')[${i}]; return document.getAnimations().filter(a => a.playState === 'running' && c.contains(a.effect.target)).length; })()`);
+        if (k < 3) asleep.push(`${kind} ${i + 1}: ${k}`);
+    }
+    check(asleep.length === 0, `each of the ten cards has something moving in it (${asleep.join(" · ") || "all"})`);
+    check(!(await ev(`/placeholder|បណ្តោះអាសន្ន/i.test(document.documentElement.outerHTML)`)), `nothing on the page calls itself a placeholder`);
     const loose = await ev(`[...document.querySelectorAll('svg.scene, svg.spot, svg.garden')].filter(s => s.getAttribute('aria-hidden') !== 'true').length`);
     const spots = await ev(`document.querySelectorAll('section.pair .recv svg.spot').length`);
     check(loose === 0 && spots === 5, `a windowsill for each book received, every scene drawing hidden from a screen reader (${spots}, ${loose} not hidden)`);
@@ -237,8 +247,6 @@ async function page(lang, width) {
             if (strip(document.title).match(/[A-Za-z]{2,}/)) out.push('title');
             return out; })()`);
         check(english.length === 0, `no English left on the Khmer page but the names it keeps (${english.join(" | ") || "none"})`);
-        const ph = await ev(`[...document.querySelectorAll('svg.bookcover text')].filter(t => /PLACEHOLDER|គំនូរ/.test(t.textContent)).map(t => t.textContent)`);
-        check(ph.length === 5 && ph.every((x) => x === "[ គំនូរបណ្តោះអាសន្ន ]"), `each cover's placeholder label is in Khmer`);
     } else {
         check((await ev(`document.querySelector('.km-draft')`)) === null, `the English page carries no Khmer draft line`);
     }
