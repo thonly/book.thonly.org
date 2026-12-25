@@ -4,8 +4,8 @@ what its book says it is; build-site.py sets the title over it in the page's lan
 
 A cover keeps its colors at every hour: it is a printed thing. Each shape is the finished still picture; motion is CSS, in
 build-site.py. NOBODY HERE IS A PORTRAIT: the only people are small figures on a hill, nobody in particular.
-⛔ The Seventh of January's wheel shows the Sun and the Moon and nothing else: no houses and no ascendant, because those would
-publish the hour of birth, which is not public. For the same reason its sky says no hour."""
+⛔ The Seventh of January's wheel shows the Sun and the Moon and nothing else: no houses, no ascendant and no degree, because those
+would publish the hour of birth, which is not public. For the same reason its sky says no hour."""
 import math, os, random, sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from reading_room import C,L,P,R,g,leaf,n
@@ -54,11 +54,11 @@ def water():
     cx,cy,r1,r2=175,154,118,92
     at=lambda lon,r:(cx+r*math.cos(math.radians(180+lon)),cy-r*math.sin(math.radians(180+lon)))   # Aries 0 at the left, as a chart is drawn
     tick=''.join(L("M{} {}L{} {}".format(*map(n,(*at(a,r2),*at(a,r1)))),'#f2c46d',1.4,opacity='.75') for a in range(0,360,30))+''.join(L("M{} {}L{} {}".format(*map(n,(*at(a,r2),*at(a,r2+6)))),'#f2c46d',1,opacity='.55') for a in range(0,360,10))
-    (sx,sy),(mx,my)=at(286,(r1+r2)/2),at(109,(r1+r2)/2)      # the Sun, 16 Capricorn; the Moon, 19 Cancer
+    (sx,sy),(mx,my)=at(285,(r1+r2)/2),at(105,(r1+r2)/2)      # the Sun, and the Moon across from it: drawn opposite, never to a degree
     sun=g(sx,sy,f'<g class="pulse">{C(0,0,34,"url(#cwg)")}</g>'+''.join(L("M0 -17V-22",'#ffc861',2.4).replace('<path',f'<path transform="rotate({a})"') for a in range(0,360,45))+C(0,0,13,'#ffc861'))
     moon=g(mx,my,f'<g class="pulse" style="animation-delay:-3s">{C(0,0,32,"url(#cwm)")}</g>'+C(0,0,13,'#f3f1ff')+C(-4,-3,2.6,'#cfcbe8')+C(4,4,1.8,'#cfcbe8')+C(5,-5,1.5,'#cfcbe8'))
     ring=''.join(f'<ellipse cx="175" cy="{y}" rx="{rx}" ry="{ry}" fill="none" stroke="#f2c46d" stroke-width="1.6" stroke-dasharray="{d}" opacity="{o}"/>' for y,rx,ry,d,o in ((332,46,5,'26 12',.8),(340,84,10,'34 18',.55),(350,124,16,'40 26',.36)))
-    waves=''.join(L(f"M{x} {y}q12 -5 24 0t24 0",'#5f97c4',2.4,opacity='.7') for x,y in ((18,318),(276,312),(36,356),(262,352),(150,372)))
+    waves=''.join(L(f"M{x} {y}q12 -5 24 0t24 0",'#5f97c4',2.4,opacity='.7') for x,y in ((18,318),(276,312),(36,356),(262,352)))
     b=P("M-52 -6C-34 12 34 12 52 -6L38 -2H-38Z",'#7a4b2c')+P("M-20 -2C-20 -24 16 -24 16 -2Z",'#c9935a')+L("M-10 -18V-3M2 -19V-3",'#8d5f3a',2)+L("M34 -4V-30",'#7a4b2c',2.4)+C(34,-32,26,'url(#cwg)')+C(34,-32,5,'#ffe39a')
     return grad('cw',(0,'#121a46'),(.4,'#2c4486'),(.62,'#6f8fc4'))+grad('cws',(0,'#2f689c'),(.5,'#1a3f70'),(1,'#10264c'))+glow('cwg','#ffc861',.75)+glow('cwm','#dcdcff',.6),sky('cw')+dots(5,54,8,8,342,250)+C(cx,cy,r2,'#121a46',opacity='.35')+C(cx,cy,r1,'none',stroke='#f2c46d',stroke_width=1.8)+C(cx,cy,r2,'none',stroke='#f2c46d',stroke_width=1.8)+tick+L(f"M{n(sx)} {n(sy+18)}L{n(mx)} {n(my-18)}",'#f2c46d',1.6,stroke_dasharray='2 7',opacity='.8')+sun+moon+P("M0 304V286Q60 262 118 288Q176 274 232 290Q296 262 350 284V304Z",'#24386f')+R(0,302,350,190,'url(#cws)')+f'<g class="flow">{waves}</g>'+ring+f'<g class="bob">{g(182,336,b,.8)}</g>','#fff6e0'
 
