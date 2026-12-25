@@ -184,7 +184,7 @@ def narrow():
     o+=f'<ellipse cx="220" cy="532" rx="206" ry="28" fill="var(--rug)"/><ellipse cx="220" cy="532" rx="184" ry="21" fill="none" stroke="var(--rug2)" stroke-width="4"/>'+sunlit(k,60,508,124,56,44)+sunlit(k,262,508,124,56,44)
     o+=passing(k,76,384,.86,172)+g(376,384,sits('scarf','#c8576b','#a03f52',{'e':(34,-138),'h':(56,-134),'nod':12},skin=(FAIR,FAIR2)),.86,flip=True)
     o+=table(-20,460,384,122,(34,386))+lamp(272,396,k,.84)+opened(322,397,.82)+flat(40,398,NEW[1],62,12)+flat(42,386,OLD[1],56,11,True)
-    return o+g(108,556,child('mother','#e9e4d8','#c3baa7',NEW[3],skin=(DEEP,DEEP2)),.6)+dog(238,558,.72)
+    return o+g(108,556,child('mother','#e9e4d8','#c3baa7',NEW[3],skin=(DEEP,DEEP2)),.6)+dog(224,558,.72)
 def scene(): return ''.join(f'<svg class="scene {c}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">{b}</svg>' for c,w,h,b in (('wide',1280,720,wide()),('narrow',440,580,narrow())))
 
 # ================================================================== the five books received, each on the sill of its own weather

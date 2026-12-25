@@ -263,6 +263,8 @@ p{margin:0}
 .recv,.give{border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .recv{grid-area:recv;overflow:clip;display:flex;flex-direction:column}
 .spot{width:100%;height:auto;will-change:transform}
+/* each card its own layer: without it Chrome 159 on Android, drawing in software, left a card's old picture behind after a jump down the page */
+.front,.recv,.give,.end{will-change:transform}
 .recv .txt{padding:18px 24px 24px}
 .pair .el{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);margin:0 0 10px}
 .pair .el svg{flex:none}
