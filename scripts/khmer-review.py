@@ -42,6 +42,8 @@ TOP = [("site", "the site's name, top left, and the tab's title", "ឈ្មោ�
        ("pause", "the button on the drawing at the top: it stops the movement", "ប៊ូតុងនៅលើគំនូរខាងលើ៖ វាបញ្ឈប់ចលនា"),
        ("play", "the same button, once the drawing is stopped", "ប៊ូតុងដដែល ពេលគំនូរឈប់ហើយ")]
 FOOT = [("foot", "the footer's first line", "បន្ទាត់ទីមួយនៃបាតកថា"),
+        ("terms", "the footer, the link to the terms of use", "បាតកថា តំណទៅលក្ខខណ្ឌប្រើប្រាស់"),
+        ("privacy", "the footer, the link to the privacy policy", "បាតកថា តំណទៅគោលការណ៍ឯកជនភាព"),
         ("auto", "the footer, the light and dark switch: follow this device", "បាតកថា កុងតាក់ភ្លឺ និងងងឹត៖ តាមឧបករណ៍នេះ"),
         ("light", "the footer, the light and dark switch", "បាតកថា កុងតាក់ភ្លឺ និងងងឹត"),
         ("dark", "the footer, the light and dark switch", "បាតកថា កុងតាក់ភ្លឺ និងងងឹត")]

@@ -32,6 +32,20 @@
    "ready": "main",
    "eval": "Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.resolve() }, configurable: true }); window.scrollTo(0, 0); document.getElementById('share').click();",
    "settle": 600
+  },
+  {
+   "id": "km-pause",
+   "url": "/km/",
+   "ready": "main",
+   "eval": "(()=>{const s=document.createElement('style'); s.textContent='.scene-btn{display:block!important}'; document.head.append(s); const b=document.querySelector('.scene-btn'); b.scrollIntoView({block:'center'});})()",
+   "settle": 600
+  },
+  {
+   "id": "km-play",
+   "url": "/km/",
+   "ready": "main",
+   "eval": "(()=>{const s=document.createElement('style'); s.textContent='.scene-btn{display:block!important}'; document.head.append(s); const b=document.querySelector('.scene-btn'); b.scrollIntoView({block:'center'}); b.click();})()",
+   "settle": 600
   }
  ]
 }

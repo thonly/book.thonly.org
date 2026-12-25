@@ -76,8 +76,9 @@ W = {
     "share_aria": {"en": "Share this page", "km": "ចែករំលែកទំព័រនេះ"},
     "copied": {"en": "Link copied", "km": "បានចម្លងតំណ"},
     "copy_this": {"en": "Copy this link: ", "km": "ចម្លងតំណនេះ៖ "},
-    "foot": {"en": "thonly.org takes no profit &middot; No advertising &middot; <a href=\"/terms/\">Terms</a> &middot; <a href=\"/privacy/\">Privacy</a>",
-             "km": "thonly.org មិនយកប្រាក់ចំណេញ &middot; គ្មានការផ្សាយពាណិជ្ជកម្ម &middot; <a href=\"/terms/\">លក្ខខណ្ឌ</a> &middot; <a href=\"/privacy/\">ឯកជនភាព</a>"},
+    "foot": {"en": "thonly.org takes no profit &middot; No advertising", "km": "thonly.org មិនយកប្រាក់ចំណេញ &middot; គ្មានការផ្សាយពាណិជ្ជកម្ម"},
+    "terms": {"en": "Terms", "km": "លក្ខខណ្ឌ"},
+    "privacy": {"en": "Privacy", "km": "ឯកជនភាព"},
     # the scene's button; the Khmer is heartbank.ceo's and missaquarius.com's, byte for byte
     "pause": {"en": "Pause", "km": "ផ្អាក"},
     "play": {"en": "Play", "km": "លេង"},
@@ -778,7 +779,7 @@ def render(lang):
                    "Written by scripts/build-site.py: edit that, never this file. -->\n" % TRANSLATED) if km else "",
         headjs=HEAD_JS, jsonld=jsonld(lang), fonts=FONTS_KM if km else FONTS, css=CSS, garden=ROOM.foot(),
         share=share_button(lang), head=library_head(lang), pairs=library_html(lang),
-        foot=W["foot"][lang], tools=foot_tools(lang),
+        foot='%s &middot; <a href="/terms/">%s</a> &middot; <a href="/privacy/">%s</a>' % tuple(W[k][lang] for k in ("foot", "terms", "privacy")), tools=foot_tools(lang),
         draftmark='<p class="km-draft" lang="km">%s</p>' % DRAFT_KM if km else "",
         script=BODY_JS % dict(title=j("site"), copy_this=j("copy_this"), copied=j("copied")))
 
