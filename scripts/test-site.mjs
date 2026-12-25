@@ -310,6 +310,11 @@ async function machine(ev, lang) {
     check(!PENDING.test(ld[0] || "") && !/creativeWorkStatus/.test(ld[0] || ""), `named, never pending: no status in the markup`);
     if (lang !== "en") return;
     const get = async (p) => { const r = await fetch(BASE + p); return [r.status, await r.text()]; };
+    for (const doc of ["terms", "privacy"]) {
+        const [st, h] = await get(`/${doc}/`), [cs, css] = await get("/legal.css");
+        const art = await Promise.all(["day", "night"].map(async (x) => (await get(`/art/${doc}-${x}.svg`))[0]));
+        check(st === 200 && cs === 200 && h.includes('href="/legal.css"') && css.includes(`/art/${doc}-day.svg`) && art.every((x) => x === 200), `/${doc}/ wears the site's look, its two pictures served (${art})`);
+    }
     const [rs, robots] = await get("/robots.txt");
     const groups = [];
     let g = null, ua = false;

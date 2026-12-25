@@ -894,5 +894,5 @@ if __name__ == "__main__":
         print("wrote %s" % name)
     if "--check" in sys.argv:
         print("build-site: %s" % ("STALE (run python3 scripts/build-site.py): " + ", ".join(stale) if stale
-                                  else "current (all five files are what this script writes)"))
+                                  else "current (every file is what this script writes)"))
         sys.exit(1 if stale else 0)

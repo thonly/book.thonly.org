@@ -15,12 +15,12 @@ LOOK={'day':dict(k1='#bfe0f2',k2='#fff0d4',cloud='#ffffff',ray='#fff3cf',shade='
     wall='#e8e0f6',wall2='#d6caec',wall3='#c9bbe4',trim='#fffaf2',trim2='#dccfe6',d1='#a96d3d',d2='#87532d',d3='#cf955c',d4='#e0ae78',
     fl1='#e2b684',fl2='#cc9a66',rug='#7a5cb4',rug2='#e9c98f',lf1='#3f9360',lf2='#5fb277',tr='#8a6a54',far='#b9d3c4',far2='#9dbfae',
     shd='#e8a63c',brass='#b9892a',grass='#b7d6a4',grass2='#9cc48d',path='#efdcc0',stone='#ded6e6',foot='#2a1f45',a='#dcecf6',b='#efe3c6',c='#cfe6ea',
-    sun='#ffd27a',river='#8fc6da',river2='#c4e4ec',deep='#3d3478',screen='#2b2559'),
+    orb='#ffd27a',river='#8fc6da',river2='#c4e4ec',deep='#3d3478',screen='#2b2559'),
  'night':dict(k1='#0f1440',k2='#4b3b7e',cloud='#37356c',ray='#8f9ae0',shade='rgba(0,0,0,.36)',lamp='1',star='1',beam='.1',rim='#ffc56b',
     wall='#3b305e',wall2='#30274e',wall3='#271f42',trim='#83739f',trim2='#5d5079',d1='#7a4c36',d2='#5b382a',d3='#a16c46',d4='#c48a55',
     fl1='#5e4452',fl2='#4a3444',rug='#4f3a80',rug2='#b98a5e',lf1='#205c4d',lf2='#2d705a',tr='#4a3a4c',far='#242f5e',far2='#2c3a6c',
     shd='#ffd98a',brass='#d9a441',grass='#26424a',grass2='#1f3842',path='#3b3158',stone='#4a3f6b',foot='#130e22',a='#2b3566',b='#4a3a3c',c='#1f3f5c',
-    sun='#ffb45a',river='#27517c',river2='#3f6f98',deep='#1d1848',screen='#1b1640')}
+    orb='#fff3d6',river='#27517c',river2='#3f6f98',deep='#1d1848',screen='#1b1640')}
 
 n=lambda v:f"{v:.1f}".rstrip('0').rstrip('.')
 def g(x,y,body,s=1,cls='',flip=False,rot=0,k=None):
@@ -198,18 +198,18 @@ def sp_air():
 def sp_earth():
     "hills, stones set one on another, and a young plant"
     st=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="{c}"/>' for x,y,a,b,c in ((0,-10,36,12,'#9a8f9e'),(3,-29,27,10,'#b5aab8'),(-2,-45,19,8,'#8d8292'),(1,-57,11,6,'#c6bccb')))
-    return spot('b',R(0,0,420,260,'url(#skyb)')+stars(420,12,110,8)+C(316,76,24,'var(--sun)')+P("M0 206V130Q70 78 150 116Q220 60 300 112Q360 84 420 118V206Z",'var(--far2)')+P("M0 206V160Q110 122 210 156Q320 128 420 158V206Z",'var(--grass2)')+''.join(L(f"M{x} 206Q{x+(210-x)*.2} 182 {n(210+(x-210)*.45)} 160",'var(--grass)',4) for x in range(-60,500,62))+frame())+shade(204,220,60,6)+bound(202,222,OLD[0],78,108,3,True)+g(312,220,st)+pot(96,222,.9,2,l=46)+'</svg>'
+    return spot('b',R(0,0,420,260,'url(#skyb)')+stars(420,12,110,8)+C(316,76,24,'var(--orb)')+P("M0 206V130Q70 78 150 116Q220 60 300 112Q360 84 420 118V206Z",'var(--far2)')+P("M0 206V160Q110 122 210 156Q320 128 420 158V206Z",'var(--grass2)')+''.join(L(f"M{x} 206Q{x+(210-x)*.2} 182 {n(210+(x-210)*.45)} 160",'var(--grass)',4) for x in range(-60,500,62))+frame())+shade(204,220,60,6)+bound(202,222,OLD[0],78,108,3,True)+g(312,220,st)+pot(96,222,.9,2,l=46)+'</svg>'
 def sp_water():
     "a river under the first stars"
     w=''.join(L(f"M{x} {y}q14 -5 28 0t28 0",'var(--river2)',3,opacity='.85') for x,y in ((60,150),(260,146),(150,166),(320,176),(40,186),(210,190)))
     wh=C(0,0,30,'none',stroke='#f2c46d',stroke_width=2,opacity='.0')
-    return spot('c',R(0,0,420,260,'url(#skyc)')+stars(420,12,110,11)+C(110,60,20,'#fff3d6')+C(119,54,17,'var(--k1)')+R(0,128,420,80,'var(--river)')+hills(420,128,9).replace(f'V188',f'V128')+R(0,128,420,80,'var(--river)')+f'<g class="flow">{w}</g>'+g(0,0,g(320,158,P("M-52 -6C-34 12 34 12 52 -6L38 -2H-38Z",'#7a4b2c')+P("M-18 -2C-18 -22 18 -22 18 -2Z",'#c9935a')+L("M-8 -16V-3M4 -17V-3",'#8d5f3a',2)),cls='bob',k=1)+frame())+shade(196,220,60,6)+bound(194,222,OLD[2],80,110,-3,True)+g(104,222,P("M-20 -54H20L16 0H-16Z",'#eaf6f8',opacity='.55')+P("M-18 -36H18L16 0H-16Z",'var(--river)',opacity='.8')+L("M-13 -46L-10 -6",'#fff',3,opacity='.8'))+'</svg>'
+    return spot('c',R(0,0,420,260,'url(#skyc)')+stars(420,12,110,11)+P('M116 40A21 21 0 1 0 131 66A17 17 0 0 1 116 40Z','#fff3d6')+R(0,128,420,80,'var(--river)')+hills(420,128,9).replace(f'V188',f'V128')+R(0,128,420,80,'var(--river)')+f'<g class="flow">{w}</g>'+g(0,0,g(320,158,P("M-52 -6C-34 12 34 12 52 -6L38 -2H-38Z",'#7a4b2c')+P("M-18 -2C-18 -22 18 -22 18 -2Z",'#c9935a')+L("M-8 -16V-3M4 -17V-3",'#8d5f3a',2)),cls='bob',k=1)+frame())+shade(196,220,60,6)+bound(194,222,OLD[2],80,110,-3,True)+g(104,222,P("M-20 -54H20L16 0H-16Z",'#eaf6f8',opacity='.55')+P("M-18 -36H18L16 0H-16Z",'var(--river)',opacity='.8')+L("M-13 -46L-10 -6",'#fff',3,opacity='.8'))+'</svg>'
 def sp_fire():
     "a tall volume kept on a stand of its own, a flame beside it"
     fl=g(0,-62,P("M0 0C-14 -4 -13 -20 0 -40C13 -20 14 -4 0 0Z",'#f59a2c')+P("M0 -2C-7 -5 -6 -14 0 -25C6 -14 7 -5 0 -2Z",'#ffe39a'),cls='flame',k=1)
     st=P("M-66 0L-52 -30H52L66 0H46L36 -14H-36L-46 0Z",'#7a4b2c')+R(-58,-38,116,10,'#96613a',4)+R(-58,-38,116,4,'#c98f56',2)
     lot=''.join(g(0,0,P("M0 0C-10 -8 -9 -26 0 -36C9 -26 10 -8 0 0Z",c),rot=a) for a,c in ((-58,'#e08fa3'),(58,'#e08fa3'),(-30,'#f0b0bf'),(30,'#f0b0bf'),(0,'#fbd6de')))
-    return spot('d',R(0,0,420,260,'url(#skyd)')+stars(420,12,100,13)+C(210,150,150,'url(#lgd)',opacity='.75')+C(210,150,50,'var(--sun)')+hills(420,180,14)+frame())+shade(210,222,90,7)+g(210,222,st)+bound(210,184,('#8c2f2b','#6d211f'),84,116,0)+g(332,222,C(0,-82,62,'url(#lgd)')+R(-11,-60,22,60,'#fff2d8',3)+R(-20,-6,40,8,'var(--brass)',3)+L("M0 -60V-66",'#4a2d1c',2.4)+fl)+g(92,222,L("M0 0V-22",'#3f9360',4)+g(0,-20,lot,1.1))+'</svg>'
+    return spot('d',R(0,0,420,260,'url(#skyd)')+stars(420,12,100,13)+C(210,150,150,'url(#lgd)',opacity='.75')+hills(420,180,14)+frame())+shade(210,222,90,7)+g(210,222,st)+bound(210,184,('#8c2f2b','#6d211f'),84,116,0)+g(332,222,C(0,-82,62,'url(#lgd)')+R(-11,-60,22,60,'#fff2d8',3)+R(-20,-6,40,8,'var(--brass)',3)+L("M0 -60V-66",'#4a2d1c',2.4)+fl)+g(92,222,L("M0 0V-22",'#3f9360',4)+g(0,-20,lot,1.1))+'</svg>'
 def sp_space():
     "one screen, and every book going round in it"
     ring=''.join(g(210+88*math.cos(a),96+40*math.sin(a),R(-7,-9.5,14,19,c[0],1.5)+R(-7,-9.5,3,19,c[1],1),.78+.34*(1+math.sin(a))/2*1.5) for a,c in sorted(((2*math.pi*i/14,(OLD+NEW)[i%8]) for i in range(14)),key=lambda t:math.sin(t[0])))

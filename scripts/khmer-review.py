@@ -34,7 +34,7 @@ plain = lambda x: html.unescape(x)
 # Where each word appears, in both languages (the page is public: a place, never a design note).
 TOP = [("site", "the site's name, top left, and the tab's title", "ឈ្មោះគេហទំព័រ ខាងលើផ្នែកខាងឆ្វេង និងចំណងជើងផ្ទាំង"),
        ("share", "the button, top right", "ប៊ូតុង ខាងលើផ្នែកខាងស្តាំ"),
-       ("h1", "the page's title, beside the portrait", "ចំណងជើងទំព័រ នៅក្បែររូបភាព"),
+       ("h1", "the page's title, under the portrait", "ចំណងជើងទំព័រ នៅក្រោមរូបភាព"),
        ("lede", "the paragraph under the title", "កថាខណ្ឌនៅក្រោមចំណងជើង"),
        ("received", "the small label above each book received", "ស្លាកតូចនៅពីលើសៀវភៅដែលបានទទួលនីមួយៗ"),
        ("given", "the small label above each book given forward", "ស្លាកតូចនៅពីលើសៀវភៅដែលផ្តល់បន្តនីមួយៗ"),
@@ -83,8 +83,8 @@ def sheet():
     groups = [{"name": "1 · The top of the page", "name_km": "១ · ផ្នែកខាងលើនៃទំព័រ",
                "entries": [entry("w." + k, S.W[k]["en"], S.W[k]["km"], n, nk) for k, n, nk in TOP]}]
     for i, b in enumerate(S.LIBRARY):
-        es = [entry("el." + b["el"], S.EL[b["el"]]["en"], S.EL[b["el"]]["km"], "the pair's element, at its left",
-                    "ធាតុនៃគូនេះ នៅខាងឆ្វេង")]
+        es = [entry("el." + b["el"], S.EL[b["el"]]["en"], S.EL[b["el"]]["km"], "the pair's element, under the picture",
+                    "ធាតុនៃគូនេះ នៅក្រោមគំនូរ")]
         for f, n, nk in FIELDS:
             if f in b["km"]:
                 es.append(entry("book.%s.%s" % (b["el"], f), ENGLISH_EDITION if f == "edition" else b[f], b["km"][f], n, nk))
