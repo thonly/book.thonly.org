@@ -170,7 +170,8 @@ async function page(lang, width) {
     const icons = await ev(`Promise.all([...document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]')].map(l => fetch(l.href).then(r => l.getAttribute('href') + ' ' + r.status)))`);
     check(icons.length === 3 && icons.every((x) => / 200$/.test(x)), `three icons resolve (${icons.join(", ")})`);
     const og = await ev(`document.querySelector('meta[property="og:image"]')?.content || ""`);
-    check(/^https:\/\/book\.thonly\.org\/og\.png$/.test(og), `the preview card is an absolute URL`);
+    const card = await ev(`fetch(${JSON.stringify(og.replace("https://book.thonly.org", ""))}).then(r => r.status + ' ' + r.headers.get('content-type'))`);
+    check(/^https:\/\/book\.thonly\.org\/og\.png\?v=\d+$/.test(og) && /^200 image\/png/.test(card), `the preview card is an absolute URL with a version, and it is served (${card})`);
     const alts = await ev(`[...document.querySelectorAll('link[rel=alternate][hreflang]')].map(l => l.hreflang + ' ' + l.href).join(' | ')`);
     check(alts === "en https://book.thonly.org/ | km https://book.thonly.org/km/ | x-default https://book.thonly.org/",
           `hreflang names both pages, English the default`);
