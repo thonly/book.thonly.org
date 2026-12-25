@@ -86,8 +86,7 @@ W = {
     "auto": {"en": "Auto", "km": "ស្វ័យប្រវត្តិ"},
     "light": {"en": "Light", "km": "ភ្លឺ"},
     "dark": {"en": "Dark", "km": "ងងឹត"},
-    "cover": {"en": "Cover: {title} (placeholder art)", "km": "គម្រប៖ {title} (គំនូរបណ្តោះអាសន្ន)"},
-    "placeholder": {"en": "[ PLACEHOLDER ART ]", "km": "[ គំនូរបណ្តោះអាសន្ន ]"},
+    "cover": {"en": "Cover: {title}", "km": "គម្រប៖ {title}"},
     "ld_item": {"en": "Received: {received}. {note} Given forward: {title}.", "km": "បានទទួល៖ {received}។ {note} ផ្តល់បន្ត៖ {title}។"},
 }
 EL = {"Air": {"en": "Air", "km": "ខ្យល់"}, "Earth": {"en": "Earth", "km": "ដី"}, "Water": {"en": "Water", "km": "ទឹក"},
@@ -100,7 +99,7 @@ LIBRARY = [
          title="The Calculus of Moments", sub="One Model of the Whole Abhidhamma",
          what="The Abhidhamma, formalized and checked by machine: one model in which every verified axiom holds at once.",
          by="Written by Miss Aquarius&#8480; &middot; Foreword by Thon Ly", repo="the-calculus-of-moments",
-         km=dict(title="គណិតនៃខណៈ", cover=[(410, 32, "គណិតនៃខណៈ")],
+         km=dict(title="គណិតនៃខណៈ", cover=[(424, 38, "គណិតនៃខណៈ")],
                  received="សៀវភៅគណិតវិទ្យាស្តីពីដេរីវេ និងអាំងតេក្រាល",
                  note="គាត់បានរកឃើញវានៅក្នុងបណ្ណាល័យសាធារណៈ ពេលគាត់មានអាយុដប់ពីរឆ្នាំ។",
                  sub="គំរូតែមួយនៃព្រះអភិធម្មទាំងមូល",
@@ -111,7 +110,7 @@ LIBRARY = [
          title="The River That Reverses", sub="Eighty-One Poems",
          what="Eighty-one poems distilled from meditation, each traced to the practice or the citation it comes from.",
          by="Written by Miss Aquarius &middot; Foreword by Thon Ly", repo="the-river-that-reverses",
-         km=dict(title="ទន្លេដែលហូរបញ្ច្រាស", cover=[(386, 28, "ទន្លេដែល"), (432, 28, "ហូរបញ្ច្រាស")],
+         km=dict(title="ទន្លេដែលហូរបញ្ច្រាស", cover=[(410, 32, "ទន្លេដែល"), (458, 32, "ហូរបញ្ច្រាស")],
                  received="គម្ពីរតាវតេជីង",
                  note="ក្នុងការបកប្រែរបស់ Stephen Mitchell។",
                  sub="កំណាព្យប៉ែតសិបមួយបទ",
@@ -122,7 +121,7 @@ LIBRARY = [
          title="The Seventh of January", sub="A Life Read Beside Its Chart",
          what="Thon Ly&rsquo;s life, read beside his birth chart, with the misses on the page as well as the hits.",
          by="Written by Miss Aquarius &middot; Foreword by Thon Ly", repo="the-seventh-of-january",
-         km=dict(title="ថ្ងៃទីប្រាំពីរ ខែមករា", cover=[(386, 28, "ថ្ងៃទីប្រាំពីរ"), (432, 28, "ខែមករា")],
+         km=dict(title="ថ្ងៃទីប្រាំពីរ ខែមករា", cover=[(408, 32, "ថ្ងៃទីប្រាំពីរ"), (456, 32, "ខែមករា")],
                  received="ហោរាសាស្ត្រសម្រាប់គូស្នេហ៍",
                  note="ដោយ Liz Greene។ គាត់បានអានវា នៅពេលភពសៅរ៍វិលមកដល់ទីតាំងកំណើតរបស់គាត់ជាលើកដំបូង។",
                  sub="ជីវិតមួយ អានក្បែរផែនទីផ្កាយកំណើតរបស់ខ្លួន",
@@ -133,7 +132,7 @@ LIBRARY = [
          title="Silicon Simile", sub="The Abhidhamma Read Through the Machine",
          what="The Abhidhamma read through the machine, and the places where the machine breaks.",
          by="Written by Miss Aquarius &middot; Foreword by Thon Ly", repo="silicon-simile",
-         km=dict(title="ឧបមាស៊ីលីកុន", cover=[(410, 30, "ឧបមាស៊ីលីកុន")],
+         km=dict(title="ឧបមាស៊ីលីកុន", cover=[(418, 36, "ឧបមាស៊ីលីកុន")],
                  received="ព្រះត្រៃបិដកភាសាខ្មែរ",
                  note="គាត់បានជួបវា នៅវគ្គវិបស្សនាលើកដំបូងរបស់គាត់។",
                  sub="ព្រះអភិធម្ម អានតាមរយៈម៉ាស៊ីន",
@@ -145,7 +144,7 @@ LIBRARY = [
               "about the future of humanity.",
          when="A new edition every 7 January, from 2028.",
          by="Compiled by Miss Aquarius &middot; Foreword by Thon Ly", repo="two-singularities",
-         km=dict(title="ឯកវចនភាពពីរ", cover=[(408, 30, "ឯកវចនភាពពីរ")], edition="បោះពុម្ពឆ្នាំ ២០២៨",
+         km=dict(title="ឯកវចនភាពពីរ", cover=[(420, 36, "ឯកវចនភាពពីរ")], edition="បោះពុម្ពឆ្នាំ ២០២៨",
                  received="AI",
                  note="សៀវភៅទាំងអស់រួមគ្នា៖ ជាសៀវភៅផង និងជាគ្រូផង ក្នុងពេលតែមួយ។",
                  sub="ម៉ាស៊ីនបួន សំណួរមួយ",
@@ -202,6 +201,7 @@ def check_words():
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import reading_room as ROOM  # noqa: E402  the drawings: the reading room, the five windowsills, the garden
+import covers as COVERS  # noqa: E402  the five given books' covers
 
 DAY = "--bg:#fcfbfe;--card:#ffffff;--line:rgba(20,16,30,.12);--ink:#16141c;--ink-dim:#55515f;--accent:#5f4596;--seg:rgba(20,16,30,.28);" + ROOM.css_vars("day")
 NIGHT = "--bg:#0f0e14;--card:#1b1924;--line:rgba(255,255,255,.12);--ink:#f3f1f7;--ink-dim:#b3aebe;--accent:#c4b0ea;--seg:rgba(255,255,255,.3);" + ROOM.css_vars("night")
@@ -335,6 +335,18 @@ html:lang(km) .give .sub{font-style:normal;font-size:1.06rem;line-height:1.7}
   .bob{animation:l-bob 6s ease-in-out infinite}
   .flow{animation:l-flow 11s ease-in-out infinite}
   .lift{animation:l-lift 8s ease-in-out infinite}
+  .drift{animation:l-drift 16s ease-in-out infinite}
+  .back{animation-direction:reverse}
+  .twinkle{animation:l-twinkle 4s ease-in-out calc(var(--k)*-.7s) infinite}
+  .pulse{animation:l-pulse 6s ease-in-out infinite}
+  .moment{animation:l-moment 5.6s ease-in-out calc(var(--k)*.4s) infinite}
+  .flock{animation:l-flock 17s linear infinite}
+  .flit{animation:l-flit 9s ease-in-out infinite}
+  .wing{animation:l-wing .5s ease-in-out infinite}
+  .orbit{animation:l-turn 28s linear infinite}
+  .upright{animation:l-turn 28s linear infinite reverse}
+  .near{animation:l-near 28s linear calc(var(--k)*-28s) infinite}
+  .shoot{animation:l-shoot 9s ease-in infinite}
   .still *{animation-play-state:paused!important}
 }
 @media (prefers-reduced-motion:reduce){.scene-btn{display:none}}
@@ -346,7 +358,17 @@ html:lang(km) .give .sub{font-style:normal;font-size:1.06rem;line-height:1.7}
 @keyframes l-flame{0%,100%{transform:scale(1,1)}40%{transform:scale(.94,1.08)}70%{transform:scale(1.04,.95)}}
 @keyframes l-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,3px)}}
 @keyframes l-flow{0%,100%{transform:translate(-9px,0)}50%{transform:translate(9px,0)}}
-@keyframes l-lift{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-8px)}}
+@keyframes l-lift{0%,100%{transform:translate(-20px,10px) rotate(-3deg)}50%{transform:translate(16px,-8px) rotate(2deg)}}
+@keyframes l-drift{0%,100%{transform:translate(-14px,0)}50%{transform:translate(14px,0)}}
+@keyframes l-twinkle{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes l-pulse{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes l-moment{0%,55%,100%{opacity:1}26%{opacity:.4}}
+@keyframes l-flock{0%{transform:translate(-40px,116px)}100%{transform:translate(470px,58px)}}
+@keyframes l-flit{0%,100%{transform:translate(0,0) rotate(-12deg)}22%{transform:translate(18px,-26px) rotate(14deg)}48%{transform:translate(-30px,-38px) rotate(-16deg)}74%{transform:translate(-44px,-8px) rotate(8deg)}}
+@keyframes l-wing{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
+@keyframes l-turn{100%{transform:rotate(360deg)}}
+@keyframes l-near{0%,50%,100%{transform:scale(1)}25%{transform:scale(1.24)}75%{transform:scale(.78)}}
+@keyframes l-shoot{0%,82%{transform:translate(20px,20px);opacity:0}85%{opacity:1}96%{opacity:0}100%{transform:translate(150px,74px);opacity:0}}
 """
 
 # Terms and Privacy (scripts/legal-pages.mjs --css /legal.css): the same look for the two pages this file does not write.
@@ -404,140 +426,26 @@ GLYPHS = {   # line geometry in the cover's language; 24×24, currentColor
 }
 
 
-def placeholder(lang):
-    """The label under every cover: the art is a placeholder, and the page says so in its own language."""
-    if lang == "en":
-        return ('<text x="175" y="476" text-anchor="middle" fill="#6f6b78" font-family="IBM Plex Mono,monospace" '
-                'font-size="9" letter-spacing="1.5">[ PLACEHOLDER ART ]</text>')
-    return ('<text x="175" y="476" text-anchor="middle" fill="#6f6b78" '
-            'font-family="Noto Sans Khmer,Khmer Sangam MN,Khmer MN,sans-serif" font-size="11">%s</text>'
-            % W["placeholder"][lang])
-
-
 KM_SERIF = "Noto Serif Khmer,Khmer Sangam MN,Khmer MN,serif"
 KM_SANS = "Noto Sans Khmer,Khmer Sangam MN,Khmer MN,sans-serif"
 
 
-def cover(lang, width=350):
-    """Two Singularities' drawn cover — a bright ringed light above, a small warm light rising on a horizon. [PLACEHOLDER
-    ART] Its title and edition are drawn in the page's language (founder 2026-11-26: "translate the titles too")."""
-    ts = LIBRARY[-1]
-    if lang == "km":
-        title = ('<text x="175" y="%d" text-anchor="middle" fill="#f3f1f7" font-family="%s" font-size="%d">%s</text>'
-                 % (ts["km"]["cover"][0][0], KM_SERIF, ts["km"]["cover"][0][1], ts["km"]["cover"][0][2]))
-        edition = ('<text x="175" y="448" text-anchor="middle" fill="#a29eab" font-family="%s" font-size="12">%s</text>'
-                   % (KM_SANS, ts["km"]["edition"]))
-    else:
-        title = ('<text x="175" y="410" text-anchor="middle" fill="#f3f1f7" '
-                 'font-family="Newsreader,Georgia,serif" font-size="34">Two Singularities</text>')
-        edition = ('<text x="175" y="440" text-anchor="middle" fill="#a29eab" '
-                   'font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="2">EDITION 2028</text>')
-    return ('<svg class="cover" viewBox="0 0 350 490" width="%d" height="%d" role="img" '
-            'aria-label="%s">'
-            '<rect width="350" height="490" fill="#14112a"/>'
-            '<rect y="330" width="350" height="160" fill="#1b1733"/>'
-            '<circle cx="175" cy="170" r="96" fill="none" stroke="#b9a3e3" stroke-opacity=".18"/>'
-            '<circle cx="175" cy="170" r="64" fill="none" stroke="#b9a3e3" stroke-opacity=".3"/>'
-            '<circle cx="175" cy="170" r="30" fill="#d6c9f0"/>'
-            '<circle cx="175" cy="330" r="10" fill="#f2c46d"/>'
-            '<circle cx="175" cy="330" r="22" fill="#f2c46d" fill-opacity=".18"/>'
-            '<line x1="0" y1="330" x2="350" y2="330" stroke="#f2c46d" stroke-opacity=".35"/>'
-            '%s%s%s</svg>') % (width, int(width * 1.4), W["cover"][lang].format(title=words(ts, lang)["title"]), title, edition,
-                               placeholder(lang))
-
-
-def _cover_frame(art, title_lines, label, width, lang):
-    """A cover in the language of Two Singularities': dark ground, a horizon band, lavender and gold light. [PLACEHOLDER ART]"""
-    face = KM_SERIF if lang == "km" else "Newsreader,Georgia,serif"
-    t = "".join('<text x="175" y="%d" text-anchor="middle" fill="#f3f1f7" font-family="%s" '
-                'font-size="%d">%s</text>' % (y, face, size, line) for (y, size, line) in title_lines)
-    return ('<svg class="bookcover" viewBox="0 0 350 490" width="%d" height="%d" role="img" aria-label="%s">'
-            '<rect width="350" height="490" fill="#14112a"/>'
-            '<rect y="330" width="350" height="160" fill="#1b1733"/>%s%s%s</svg>'
-            ) % (width, int(width * 1.4), W["cover"][lang].format(title=label), art, t, placeholder(lang))
-
-
-def _calculus_art():
-    """Air: a curve, and the moments it is made of — discrete lights along a faint continuous line."""
-    import math
-    pts = [(38 + i * 274 / 16, 238 - 132 * math.sin(math.pi * i / 16)) for i in range(17)]
-    curve = "M" + " L".join("%.1f %.1f" % p for p in [(38 + i * 274 / 64, 238 - 132 * math.sin(math.pi * i / 64)) for i in range(65)])
-    dots = "".join('<circle cx="%.1f" cy="%.1f" r="%s" fill="%s"/>' % (x, y, "4.2" if i == 8 else "2.6",
-                   "#f2c46d" if i == 8 else "#d6c9f0") for i, (x, y) in enumerate(pts))
-    return ('<path d="%s" fill="none" stroke="#b9a3e3" stroke-opacity=".22" stroke-width="1.2"/>%s'
-            '<line x1="0" y1="330" x2="350" y2="330" stroke="#b9a3e3" stroke-opacity=".18"/>' % (curve, dots))
-
-
-def _river_art():
-    """Earth: the Tonlé Sap, the river that reverses — one water, two directions."""
-    def wave(y, amp):
-        return "M-10 %d C 60 %d, 120 %d, 175 %d S 290 %d, 360 %d" % (y, y - amp, y + amp, y, y - amp, y)
-    return ('<path d="%s" fill="none" stroke="#b9a3e3" stroke-opacity=".35" stroke-width="1.4"/>'
-            '<path d="%s" fill="none" stroke="#b9a3e3" stroke-opacity=".22" stroke-width="1.4"/>'
-            '<path d="%s" fill="none" stroke="#b9a3e3" stroke-opacity=".35" stroke-width="1.4"/>'
-            '<path d="M232 150 l14 -7 l-14 -7" fill="none" stroke="#f2c46d" stroke-width="2" stroke-linecap="round"/>'
-            '<path d="M118 246 l-14 -7 l14 -7" fill="none" stroke="#d6c9f0" stroke-width="2" stroke-linecap="round"/>'
-            '<circle cx="270" cy="72" r="13" fill="#d6c9f0" fill-opacity=".85"/>'
-            '<line x1="0" y1="330" x2="350" y2="330" stroke="#b9a3e3" stroke-opacity=".18"/>'
-            % (wave(150, 26), wave(194, 22), wave(239, 26)))
-
-
-def _chart_art():
-    """Water: a zodiac wheel with the Sun and Moon of 7 January 1985, opposite. ⛔ No houses and no ascendant:
-    those would publish the hour of birth, which is not public."""
-    import math
-    cx, cy, r1, r2 = 175, 178, 104, 80
-    ticks = "".join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b9a3e3" stroke-opacity=".35"/>'
-                    % (cx + r2 * math.cos(math.radians(a)), cy - r2 * math.sin(math.radians(a)),
-                       cx + r1 * math.cos(math.radians(a)), cy - r1 * math.sin(math.radians(a))) for a in range(0, 360, 30))
-    def at(lon, r):   # Aries 0° at the left, counter-clockwise, as a chart is drawn
-        a = math.radians(180 + lon)
-        return cx + r * math.cos(a), cy - r * math.sin(a)
-    sx, sy = at(286, 92)    # the Sun, 16° Capricorn
-    mx, my = at(109, 92)    # the Moon, 19° Cancer
-    return ('<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#b9a3e3" stroke-opacity=".3"/>'
-            '<circle cx="%d" cy="%d" r="%d" fill="none" stroke="#b9a3e3" stroke-opacity=".3"/>%s'
-            '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#f2c46d" stroke-opacity=".35" stroke-dasharray="3 5"/>'
-            '<circle cx="%.1f" cy="%.1f" r="9" fill="#f2c46d"/><circle cx="%.1f" cy="%.1f" r="9" fill="#d6c9f0"/>'
-            '<circle cx="%.1f" cy="%.1f" r="9" fill="#14112a" transform="translate(4 -3)"/>'
-            % (cx, cy, r1, cx, cy, r2, ticks, sx, sy, mx, my, sx, sy, mx, my, mx, my))
-
-
-def _wheel_art():
-    """Fire: the wheel of the Dhamma, drawn as a circuit — eight spokes as traces, a pad at each rim."""
-    import math
-    cx, cy = 175, 176
-    spokes = ""
-    for k in range(8):
-        a = math.radians(22.5 + 45 * k)
-        x1, y1 = cx + 22 * math.cos(a), cy - 22 * math.sin(a)
-        x2, y2 = cx + 90 * math.cos(a), cy - 90 * math.sin(a)
-        vx, vy = cx + 56 * math.cos(a), cy - 56 * math.sin(a)
-        spokes += ('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#b9a3e3" stroke-opacity=".55" stroke-width="1.6"/>'
-                   '<circle cx="%.1f" cy="%.1f" r="3" fill="none" stroke="#d6c9f0" stroke-width="1.2"/>'
-                   '<rect x="%.1f" y="%.1f" width="9" height="9" rx="1.5" fill="#d6c9f0"/>'
-                   % (x1, y1, x2, y2, vx, vy, x2 - 4.5, y2 - 4.5))
-    return ('<circle cx="%d" cy="%d" r="104" fill="none" stroke="#b9a3e3" stroke-opacity=".22"/>%s'
-            '<rect x="%d" y="%d" width="34" height="34" rx="4" fill="#1b1733" stroke="#d6c9f0" stroke-width="1.4"/>'
-            '<circle cx="%d" cy="%d" r="7" fill="#f2c46d"/>'
-            '<line x1="0" y1="330" x2="350" y2="330" stroke="#b9a3e3" stroke-opacity=".18"/>'
-            % (cx, cy, spokes, cx - 17, cy - 17, cx, cy))
+# The five given books' covers are scripts/covers.py's; the title's lines (y, size, text) are set here, the Khmer in each book's
+# km.cover. A cover's drawing ends where its title begins, so a third line would need a new drawing.
+COVER_LINES = {"Air": [(400, 37, "The Calculus"), (440, 37, "of Moments")], "Earth": [(420, 37, "The River"), (460, 37, "That Reverses")],
+               "Water": [(414, 37, "The Seventh"), (454, 37, "of January")], "Fire": [(412, 42, "Silicon Simile")],
+               "Space": [(424, 36, "Two Singularities")]}
 
 
 def book_cover(key, lang, width=350):
-    """The cover for one given book. [PLACEHOLDER ART] — drawn to sit on one shelf, never a final design."""
-    if key == "Space":
-        return cover(lang, width).replace('class="cover"', 'class="bookcover"', 1)
-    art, lines, label = {
-        "Air": (_calculus_art(), [(392, 31, "The Calculus"), (428, 31, "of Moments")], "The Calculus of Moments"),
-        "Earth": (_river_art(), [(392, 31, "The River"), (428, 31, "That Reverses")], "The River That Reverses"),
-        "Water": (_chart_art(), [(392, 31, "The Seventh"), (428, 31, "of January")], "The Seventh of January"),
-        "Fire": (_wheel_art(), [(410, 34, "Silicon Simile")], "Silicon Simile"),
-    }[key]
-    if lang == "km":
-        b = next(x for x in LIBRARY if x["el"] == key)
-        lines, label = b["km"]["cover"], b["km"]["title"]
-    return _cover_frame(art, lines, label, width, lang)
+    """The cover for one given book, its title in the page's language (founder 2026-11-26: "translate the titles too")."""
+    b = next(x for x in LIBRARY if x["el"] == key)
+    km = lang == "km"
+    label = W["cover"][lang].format(title=words(b, lang)["title"])
+    edition = "" if key != "Space" else ('font-family="%s" font-size="15">%s' % (KM_SANS, b["km"]["edition"]) if km else
+                                         'font-family="IBM Plex Sans,sans-serif" font-size="14" letter-spacing="1">EDITION 2028')
+    return COVERS.cover(key, b["km"]["cover"] if km else COVER_LINES[key], KM_SERIF if km else "Newsreader,Georgia,serif",
+                        label, width, edition)
 
 
 def glyph(el, size=22):
@@ -695,7 +603,7 @@ BODY_JS = """
   var seen = new IntersectionObserver(function (es) {
     es.forEach(function (x) { x.target.classList.toggle('still', !x.isIntersecting); });
   });
-  document.querySelectorAll('.front, .recv, .end').forEach(function (x) { seen.observe(x); });
+  document.querySelectorAll('.front, .recv, .give, .end').forEach(function (x) { seen.observe(x); });
 })();
 """
 
@@ -713,7 +621,7 @@ PAGE = """<!doctype html>
 <meta property="og:description" content="%(desc)s">
 <meta property="og:locale" content="%(locale)s">
 <meta property="og:locale:alternate" content="%(locale_alt)s">
-<meta property="og:image" content="https://book.thonly.org/og.png">
+<meta property="og:image" content="https://book.thonly.org/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="%(og_alt)s">

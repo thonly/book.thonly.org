@@ -7,7 +7,7 @@ Moved here from demo/build-og.py on 2026-11-26, when the drawings left for demo.
 site's, so it is drawn from the live site's own covers (scripts/build-site.py), never from a drawing. The card's markup
 was checked string-identical to the one demo/build-og.py drew before the move; the PNG was not re-rendered by the move.
 
-The card: the library, light like the page, the five drawn covers in a row. No person in it. Chrome needs the network
+The card: the reading room by day, the five drawn covers standing on its sill. No person in it. Chrome needs the network
 for the fonts; offline it renders the fallback stack and looks wrong without erroring — check the image before publishing.
 ⭐ THE GENERATOR STAMPS ITS OWN OUTPUT (/media): a card rebuilt without the stamp is an undeclared file the next commit
 would (rightly) refuse. It is drawn from the site's own tokens by headless Chrome: no AI in the image itself.
@@ -22,24 +22,32 @@ _spec.loader.exec_module(S)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 STAMP = os.path.join(ROOT, "..", "..", "..", ".claude", "skills", "media", "scripts", "stamp.py")
 
+K = S.ROOM
+SILL = 556   # the shelf the five books stand on
+SCENE = ('<svg class="room" viewBox="0 0 1200 630">' + K.defs("o") + K.R(0, 0, 1200, 630, "var(--wall)")
+         + "".join(K.window(x, 26, 176, 330, "o", i) for i, x in enumerate((640, 832, 1024)))
+         + K.R(0, SILL, 1200, 74, "var(--d1)") + K.R(0, SILL, 1200, 13, "var(--d3)")
+         + "".join(K.shade(222 + i * 189, SILL + 8, 92, 7) for i in range(5))
+         + K.pot(72, SILL + 10, 1.7, 1, l=62) + K.lamp(1132, SILL + 10, "o", 1.15) + "</svg>")
 LIBRARY_CARD = """<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
+  :root{%s}
   *{box-sizing:border-box;margin:0}
   html,body{width:1200px;height:630px;overflow:hidden}
-  body{background:#fcfbfe;color:#16141c;font-family:"Newsreader",Georgia,serif;position:relative;-webkit-font-smoothing:antialiased}
-  .t{position:absolute;left:92px;top:64px;width:1000px}
-  h1{font-weight:500;font-size:84px;line-height:1;letter-spacing:-.02em;margin-bottom:16px}
-  p{font-size:30px;line-height:1.35;color:#5b5766}
-  .row{position:absolute;left:92px;top:268px;display:flex;gap:26px}
-  .bookcover{display:block;width:180px;height:auto;border-radius:5px;box-shadow:0 2px 4px rgba(20,16,30,.18),0 12px 28px rgba(20,16,30,.18)}
-  .foot{position:absolute;right:92px;top:84px;font-family:"IBM Plex Mono",monospace;font-size:20px;letter-spacing:.08em;
-        text-transform:uppercase;color:#6b4fa0}
-</style></head><body>
-<div class="t"><h1>The Library</h1><p>Five books shaped Thon Ly. Beside each is the book he gives forward.</p></div>
-<div class="foot">book.thonly.org</div>
+  body{color:#16141c;font-family:"IBM Plex Sans",sans-serif;position:relative;-webkit-font-smoothing:antialiased}
+  .room{position:absolute;inset:0;width:1200px;height:630px}
+  .lit,.stars{opacity:0}.beam{opacity:.5}
+  .t{position:absolute;left:64px;top:44px;width:540px}
+  h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:92px;line-height:1;letter-spacing:-.02em;margin-bottom:16px}
+  p{font-size:27px;line-height:1.4;color:#3d3850}
+  .foot{margin-top:10px;font-weight:600;font-size:24px;color:#5f4596}
+  .row{position:absolute;left:138px;top:%dpx;display:flex;gap:17px}
+  .bookcover{display:block;width:172px;height:auto;border-radius:5px;box-shadow:0 2px 4px rgba(20,16,30,.25),0 10px 26px rgba(20,16,30,.28)}
+</style></head><body>%s
+<div class="t"><h1>The Library</h1><p>Five books shaped Thon Ly. Beside each is the book he gives forward.</p><p class="foot">book.thonly.org</p></div>
 <div class="row">%s</div>
-</body></html>""" % "".join(S.book_cover(el, "en", 180) for el in ("Air", "Earth", "Water", "Fire", "Space"))
+</body></html>""" % (K.css_vars("day"), SILL - 241 + 4, SCENE, "".join(S.book_cover(el, "en", 172) for el in ("Air", "Earth", "Water", "Fire", "Space")))
 
 
 def main():
