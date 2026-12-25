@@ -1,0 +1,23 @@
+/* Written by scripts/build-site.py: edit that, never this file. Terms and Privacy; the pictures are scripts/reading_room.py's. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap");
+:root{color-scheme:light dark;--page:#fcfbfe;--card:#ffffff;--ink:#16141c;--dim:#55515f;--line:#e2deea;--band:#fdeccb;--band-ink:#5a3c05;--link:#5f4596;--foot:#2a1f45;--terms:url(/art/terms-day.svg);--privacy:url(/art/privacy-day.svg)}
+@media (prefers-color-scheme:dark){:root{--page:#0f0e14;--card:#1b1924;--ink:#f3f1f7;--dim:#b3aebe;--line:#35323f;--band:#45361f;--band-ink:#ffe0a3;--link:#c4b0ea;--foot:#130e22;--terms:url(/art/terms-night.svg);--privacy:url(/art/privacy-night.svg)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 "IBM Plex Sans",system-ui,sans-serif;border-bottom:56px solid var(--foot);min-height:100vh}
+main{max-width:1360px;margin:0 auto;padding:12px clamp(8px,3vw,40px) 72px}
+main>*{max-width:632px;margin-left:auto;margin-right:auto}
+main>:not(.crumb){width:calc(100% - 32px)}
+.crumb{max-width:none;margin:0 0 12px;font-weight:600}
+.crumb::after{content:"";display:block;height:230px;margin-top:12px;border-radius:32px;background:var(--terms) center/cover;will-change:transform}
+:root:has(link[rel="canonical"][href$="/privacy/"]) .crumb::after{background-image:var(--privacy)}
+.crumb a{display:flex;align-items:center;min-height:64px;padding:0 22px;border-radius:28px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px var(--line)}
+.draft-band{margin-top:36px;margin-bottom:10px;padding:14px 20px;border-radius:20px;background:var(--band);color:var(--band-ink);font-size:14px;line-height:1.5}
+.ai-line,.legal-versions{color:var(--dim);font-size:14px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:40px;letter-spacing:-.02em;margin:28px 0 14px} h2{font-size:28px;margin:48px 0 12px} h3{font-size:20px;margin:28px 0 8px}
+a{color:var(--link);text-underline-offset:3px} li{margin:6px 0} code{font-size:.92em;overflow-wrap:anywhere} p,li{overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px} th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.legal-versions{margin-top:48px;padding-top:18px;border-top:1px solid var(--line)} .legal-versions a{display:inline-block;padding:6px 0}
+@media (max-width:560px){table,thead,tbody,tr,th,td{display:block} thead{display:none} td{border-width:0 0 1px} tr{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}}
+@media (min-width:640px){.crumb::after{height:340px;border-radius:40px}}
+@media (min-width:1040px){.crumb::after{height:420px}}

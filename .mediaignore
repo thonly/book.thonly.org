@@ -1,3 +1,6 @@
 # icon.svg — the tab icon is markup with no packet to carry (the M-0005 precedent, thank.heartbank.ceo's emblem.svg);
 # its PNG render, apple-touch-icon.png, is stamped under register M-0009 by scripts/build-icons.py.
 icon.svg
+# Drawings written by scripts/reading_room.py: source as SVG markup, made in code, not a rendered picture, and SVG has no packet the
+# media stamp can write (the precedent: missaquarius.com's art/*.svg).
+art/*.svg

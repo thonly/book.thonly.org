@@ -177,6 +177,18 @@ async function page(lang, width) {
     check((await ev(`document.querySelector('link[rel=canonical]').href`)) === "https://book.thonly.org" + L.path, `canonical is this page`);
 
     // ---- the footer's two toggles: one line, space between
+    // the drawings: they move, the one button stops all of them, and each is hidden from a screen reader (the words say it)
+    const mv = `document.getAnimations().filter(a => a.playState === 'running').length`;
+    await ev(`document.querySelector('.front').scrollIntoView(); true`); await sleep(400);
+    const m0 = await ev(mv), said0 = await ev(`document.querySelector('[data-scene]').textContent`);
+    await ev(`document.querySelector('[data-scene]').click(); true`); await sleep(200);
+    const m1 = await ev(mv), said1 = await ev(`document.querySelector('[data-scene]').textContent`);
+    await ev(`document.querySelector('[data-scene]').click(); true`); await sleep(200);
+    const m2 = await ev(mv);
+    check(m0 > 5 && m1 === 0 && m2 > 5 && said0 !== said1, `the scene moves, ${said0} stops everything, ${said1} starts it again (${m0} · ${m1} · ${m2})`);
+    const loose = await ev(`[...document.querySelectorAll('svg.scene, svg.spot, svg.garden')].filter(s => s.getAttribute('aria-hidden') !== 'true').length`);
+    const spots = await ev(`document.querySelectorAll('section.pair .recv svg.spot').length`);
+    check(loose === 0 && spots === 5, `a windowsill for each book received, every scene drawing hidden from a screen reader (${spots}, ${loose} not hidden)`);
     const ft = await ev(`(() => { const f = document.querySelector('footer.foot'), cs = getComputedStyle(f), r = f.getBoundingClientRect();
         const l = document.querySelector('.foot-tools nav.seg').getBoundingClientRect(), t = document.querySelector('.foot-tools [role=group].seg').getBoundingClientRect();
         const left = r.left + parseFloat(cs.paddingLeft), right = r.right - parseFloat(cs.paddingRight);

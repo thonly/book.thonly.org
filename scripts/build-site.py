@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate book.thonly.org's landing, the library, in English (/) and Khmer (/km/), and what a machine reads beside it.
 
-    python3 scripts/build-site.py           # writes index.html · km/index.html · robots.txt · sitemap.xml · llms.txt
-    python3 scripts/build-site.py --check   # writes nothing; exits 1 if any of those five differs from what it would write
+    python3 scripts/build-site.py           # writes index.html · km/index.html · robots.txt · sitemap.xml · llms.txt · legal.css · art/*.svg
+    python3 scripts/build-site.py --check   # writes nothing; exits 1 if any of those differs from what it would write
 
 ⭐ THIS FILE IS THE SOURCE OF THE LIVE SITE (cut over 2026-11-26). The founder ruled 2026-11-11 that no live site is
 generated from, or checked against, a drawing ("deprecate all source drawings everywhere"). Until today the landing was
@@ -78,6 +78,9 @@ W = {
     "copy_this": {"en": "Copy this link: ", "km": "ចម្លងតំណនេះ៖ "},
     "foot": {"en": "thonly.org takes no profit &middot; No advertising &middot; <a href=\"/terms/\">Terms</a> &middot; <a href=\"/privacy/\">Privacy</a>",
              "km": "thonly.org មិនយកប្រាក់ចំណេញ &middot; គ្មានការផ្សាយពាណិជ្ជកម្ម &middot; <a href=\"/terms/\">លក្ខខណ្ឌ</a> &middot; <a href=\"/privacy/\">ឯកជនភាព</a>"},
+    # the scene's button; the Khmer is heartbank.ceo's and missaquarius.com's, byte for byte
+    "pause": {"en": "Pause", "km": "ផ្អាក"},
+    "play": {"en": "Play", "km": "លេង"},
     "lang_aria": {"en": "Language", "km": "ភាសា"},
     "theme_aria": {"en": "Color theme", "km": "ផ្ទៃពណ៌"},
     "auto": {"en": "Auto", "km": "ស្វ័យប្រវត្តិ"},
@@ -195,247 +198,187 @@ def check_words():
         sys.exit("build-site: the words are not complete: %s" % "; ".join(bad))
 
 
-# ================================================================== the style (copied verbatim from demo/, 2026-11-26)
-CSS = r"""
+# ================================================================== the style (new 2026-12-25; the drawings' colors are ROOM.LOOK)
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import reading_room as ROOM  # noqa: E402  the drawings: the reading room, the five windowsills, the garden
+
+DAY = "--bg:#fcfbfe;--card:#ffffff;--line:rgba(20,16,30,.12);--ink:#16141c;--ink-dim:#55515f;--accent:#5f4596;--seg:rgba(20,16,30,.28);" + ROOM.css_vars("day")
+NIGHT = "--bg:#0f0e14;--card:#1b1924;--line:rgba(255,255,255,.12);--ink:#f3f1f7;--ink-dim:#b3aebe;--accent:#c4b0ea;--seg:rgba(255,255,255,.3);" + ROOM.css_vars("night")
+CSS = """
 [hidden]{display:none!important}
-:root{
-  --bg:#fcfbfe; --surface:#f4f1fb; --surface-2:#ebe7f5;
-  --line:rgba(20,16,30,.12); --line-strong:rgba(20,16,30,.28);
-  --ink:#16141c; --ink-dim:#5b5766; --ink-faint:#8b8796;
-  --accent:#6b4fa0; --accent-soft:#563d85; --accent-ink:#ffffff;
-  --accent-wash:rgba(107,79,160,.09); --accent-edge:rgba(107,79,160,.28);
-  --sample:#9a6a12; --sample-wash:rgba(154,106,18,.09);
+:root{color-scheme:light;%s
   --font-display:"Newsreader",Georgia,serif;
   --font-text:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font-khmer:"Noto Sans Khmer","Khmer Sangam MN","Khmer MN","Khmer OS Siemreap",sans-serif;
 }
-:root{--bl-l:inline;--bl-d:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bl-l:none;--bl-d:inline;
-  --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
-  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
-  --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
-  --accent:#b9a3e3; --accent-soft:#d6c9f0; --accent-ink:#130f1c;
-  --accent-wash:rgba(185,163,227,.12); --accent-edge:rgba(185,163,227,.32);
-  --sample:#e0b04f; --sample-wash:rgba(224,176,79,.10);
-}}
-:root[data-theme="dark"]{
-  --bl-l:none;--bl-d:inline;
-  --bg:#0f0e14; --surface:#18171f; --surface-2:#211f2a;
-  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.18);
-  --ink:#f3f1f7; --ink-dim:#a29eab; --ink-faint:#6f6b78;
-  --accent:#b9a3e3; --accent-soft:#d6c9f0; --accent-ink:#130f1c;
-  --accent-wash:rgba(185,163,227,.12); --accent-edge:rgba(185,163,227,.32);
-  --sample:#e0b04f; --sample-wash:rgba(224,176,79,.10);
-}
+/* the reader's choice (the footer's toggle) wins over the device's */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;%s}}
+:root[data-theme="dark"]{color-scheme:dark;%s}
+""" % (DAY, NIGHT, NIGHT) + r"""
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:16px;
-     line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
-.page{padding:0 20px}
-.wide .page{padding:0 48px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;
-     border-bottom:1px solid var(--line);font-size:.8rem;color:var(--ink-dim)}
-.top .home{font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
-     font-size:.7rem;color:var(--ink-dim);text-decoration:none}
-.top .here{color:var(--ink-dim);text-decoration:none}
-.crumb{font-size:.8rem;color:var(--ink-faint);margin:20px 0 6px}
-.crumb a{color:var(--ink-dim);text-decoration:none}
-h1{font-family:var(--font-display);font-weight:500;font-size:2.15rem;line-height:1.12;
-   letter-spacing:-.018em;margin:6px 0 14px;text-wrap:balance}
-h2{font-family:var(--font-display);font-weight:500;font-size:1.4rem;line-height:1.25;margin:34px 0 10px}
-h3{font-family:var(--font-mono);font-weight:500;font-size:.72rem;letter-spacing:.09em;
-   text-transform:uppercase;color:var(--ink-faint);margin:30px 0 10px}
-p{margin:0 0 14px}
-.lede{font-size:1.06rem;color:var(--ink-dim)}
-.read{font-family:var(--font-display);font-size:1.18rem;line-height:1.7}
-.read p{margin:0 0 18px}
-.q{font-family:var(--font-display);font-style:italic;font-size:1.3rem;line-height:1.45;
-   border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.68rem;
-   letter-spacing:.07em;text-transform:uppercase;color:var(--accent-soft);background:var(--accent-wash);
-   border:1px solid var(--accent-edge);border-radius:999px;padding:3px 10px}
-.chip .m{color:var(--ink-faint);text-transform:none;letter-spacing:0}
-.sample{display:inline-block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;
-   text-transform:uppercase;color:var(--sample);background:var(--sample-wash);border-radius:4px;
-   padding:2px 7px;margin:0 0 10px}
-.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px}
-.quote{border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin:0 0 14px;background:var(--bg)}
-.quote blockquote{margin:10px 0 8px;font-family:var(--font-display);font-size:1.12rem;line-height:1.55}
-.quote .src{font-size:.78rem;color:var(--ink-faint)}
-.plain{border-left:3px solid var(--line-strong);padding:4px 0 4px 14px;margin:6px 0 16px}
-.plain .who{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
-   color:var(--ink-faint);display:block;margin-bottom:4px}
-.nar{background:var(--surface);border-radius:16px;padding:18px 18px 4px;margin:10px 0 18px}
-.nar .who{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
-   color:var(--accent-soft);display:block;margin-bottom:10px}
-.btn{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;
-   font-weight:500;border-radius:14px;padding:14px 16px;margin:14px 0 8px}
-.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent-edge)}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-.row .k{color:var(--ink-dim)}
-.row .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.list{list-style:none;padding:0;margin:0}
-.list li{border-bottom:1px solid var(--line);padding:12px 0}
-.list .n{font-family:var(--font-mono);color:var(--ink-faint);font-size:.8rem}
-ol.list li{display:grid;grid-template-columns:28px 1fr;align-items:baseline}
-.muted{color:var(--ink-dim)}
-.faint{color:var(--ink-faint);font-size:.85rem}
-.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.tag{font-family:var(--font-mono);font-size:.7rem;border-radius:999px;padding:2px 9px;border:1px solid var(--line-strong);color:var(--ink-dim);white-space:nowrap}
-.tag.open{border-style:dashed;border-color:var(--ink-faint);color:var(--ink-dim)}
-.tag.ans{border-color:var(--accent-edge);color:var(--accent-soft)}
-table{width:100%;border-collapse:collapse;font-size:.88rem}
-th{text-align:left;font-weight:500;color:var(--ink-faint);font-size:.72rem;font-family:var(--font-mono);
-   letter-spacing:.06em;text-transform:uppercase;padding:0 0 8px;border-bottom:1px solid var(--line-strong)}
-td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.thanks{margin:34px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-   text-align:center;color:var(--ink-dim);font-family:var(--font-display);font-size:1.05rem}
-.thanks a{display:block;margin-top:4px;font-family:var(--font-text);font-size:.92rem}
-.opening{font-family:var(--font-display);font-size:1.9rem;line-height:1.3;margin:26px 0 6px}
-.opening .ny{display:block;color:var(--accent);margin-top:10px}
-.gauge{margin:10px 0 4px}
-.gauge .lab{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px}
-.gauge .bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:clip}
-.gauge .fill{height:10px;border-radius:5px;background:var(--accent)}
-.field{display:block;width:100%;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg);
-   color:var(--ink);font:inherit;padding:12px 14px;margin:6px 0 4px}
-textarea.field{min-height:150px;resize:vertical}
-label{font-size:.86rem;color:var(--ink-dim)}
-.cover{display:block;width:100%;height:auto;border-radius:10px}
-.foot{margin:44px 0 0;padding:18px 0 22px;border-top:1px solid var(--line);font-size:.78rem;color:var(--ink-faint);text-align:center}
-.foot a{color:var(--ink-dim)}
-.caption{margin:0;padding:12px 20px 16px;background:var(--sample-wash);color:var(--sample);
-   font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;line-height:1.5}
-.cols{display:grid;grid-template-columns:200px minmax(0,1fr) 240px;gap:40px;align-items:start}
-.toc{position:sticky;top:20px;font-size:.84rem}
-.toc a{display:block;color:var(--ink-dim);text-decoration:none;padding:5px 0}
-.toc a.on{color:var(--accent);font-weight:500}
-.margin .plain{margin-top:0}
-/* ---- the story ---- */
-.door{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;
-   padding:16px 18px;margin:0 0 10px}
-.door.main{border:2px solid var(--accent);background:var(--accent-wash)}
-.door b{font-family:var(--font-display);font-weight:500;font-size:1.3rem;display:block;margin-bottom:2px}
-.door span{color:var(--ink-dim);font-size:.9rem}
-.door .go{display:block;margin-top:8px;color:var(--accent);font-size:.9rem}
-.story{font-family:var(--font-display);font-size:1.24rem;line-height:1.75}
-.story p{margin:0 0 20px}
-.story .lead::first-letter{float:left;font-size:3.4em;line-height:.85;padding:6px 8px 0 0;color:var(--accent)}
-q.said{quotes:"\201C" "\201D" "\2018" "\2019"}
-.from{display:inline-block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.04em;text-transform:uppercase;
-   color:var(--ink-faint);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 7px;
-   vertical-align:2px;margin-left:4px}
-.honest{font-family:var(--font-text);font-size:.82rem;color:var(--ink-faint);border-top:1px solid var(--line);
-   border-bottom:1px solid var(--line);padding:12px 0;margin:6px 0 26px}
-.chapter-no{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);
-   margin:34px 0 4px}
-.story-title{font-family:var(--font-display);font-weight:400;font-size:2.4rem;line-height:1.1;margin:0 0 26px}
-.fin{text-align:center;color:var(--ink-faint);letter-spacing:.5em;margin:10px 0 24px}
-.story-wide{max-width:640px;margin:0 auto}
-.story-cols{display:grid;grid-template-columns:minmax(0,640px) 220px;gap:56px;justify-content:center;align-items:start}
-.author{display:flex;gap:12px;align-items:center;margin:0 0 10px}
-.author img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid var(--line-strong);flex:none}
-.author b{display:block;font-weight:500}
-.about{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
-.about img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:1px solid var(--line-strong);flex:none}
-.chip .mark{margin:-3px 2px -3px -4px;vertical-align:middle}
-.seatrow{display:flex;align-items:center;gap:10px}
-.copyart{display:block;width:100%;height:auto;margin:6px 0 10px}
-.credit{font-size:.72rem;color:var(--ink-faint);margin:6px 0 0}
-.side .from{display:block;margin:0 0 10px;width:max-content}
-/* ---- the library: each book received, beside the book given forward ---- */
-.lib-head{display:flex;align-items:center;gap:18px;margin:26px 0 12px}
-.lib-portrait{width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid var(--line-strong);flex:none}
-.lib-h1{font-size:2.6rem;margin:0}
-.lib-lede{font-family:var(--font-display);font-size:1.22rem;line-height:1.55;color:var(--ink-dim);margin:0 0 30px;
-   max-width:34rem}
-.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 0 28px;border-top:1px solid var(--line)}
-.pair .el{display:flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;
-   text-transform:uppercase;color:var(--accent-soft)}
-.pair .el svg{color:var(--accent);flex:none}
-.lab{display:block;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
-   color:var(--ink-faint);margin:0 0 5px}
-.recv b{display:block;font-family:var(--font-display);font-weight:500;font-size:1.2rem;line-height:1.3;color:var(--ink)}
-.recv span.note{display:block;color:var(--ink-dim);font-size:.94rem;margin-top:3px}
-.fwd{display:none}
-/* on a phone the card is ONE column: the cover above the text, large enough to read its title */
-.give{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;
-   color:inherit;text-decoration:none}
-.bookcover{display:block;width:172px;max-width:62%;height:auto;margin:2px auto 16px;border-radius:4px;
-   box-shadow:0 1px 2px rgba(20,16,30,.18),0 6px 16px rgba(20,16,30,.16)}
-.share{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;
-   text-transform:uppercase;color:var(--ink-dim);background:transparent;border:1px solid var(--line-strong);
-   border-radius:999px;padding:6px 12px;cursor:pointer}
-.share:hover{color:var(--accent);border-color:var(--accent-edge)}
-.share-said{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-faint);text-align:right;min-height:1em;margin:-6px 0 0}
-a.give:hover{border-color:var(--accent-edge)}
-.give h2{margin:0 0 3px;font-size:1.6rem;line-height:1.15}
-.give .sub{font-family:var(--font-display);font-style:italic;font-size:1.06rem;color:var(--ink-dim);margin:0 0 10px}
-.give p.what{margin:8px 0 0}
-.give .when{font-size:.9rem;color:var(--ink-dim);margin:10px 0 0}
-.give .by{font-size:.82rem;color:var(--ink-faint);margin:12px 0 0}
-.give .go{display:block;margin-top:10px;color:var(--accent);font-size:.92rem}
-@media (min-width:760px){
-  .lib-portrait{width:104px;height:104px}
-  /* on a wide screen the cover sits beside the text, at a size where its title reads */
-  .give{display:grid;grid-template-columns:172px minmax(0,1fr);gap:22px;align-items:start;padding:18px}
-  .bookcover{width:100%;max-width:none;margin:0}
-  .pair{grid-template-columns:110px minmax(0,1fr) 28px minmax(0,1.9fr);gap:22px;align-items:start;padding:34px 0}
-  /* the received side sits level with the card's own "Given" label: the card's border + padding is 19px */
-  .pair .el{padding-top:17px}
-  .recv{padding-top:19px}
-  .fwd{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1;color:var(--ink-faint);
-     padding-top:44px;text-align:center}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block}
+p{margin:0}
+.lit{opacity:var(--lamp)} .stars{opacity:var(--star)} .beam{opacity:var(--beam)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(8px,3vw,40px)}
+/* ---- the bar: one rounded sheet over the page ---- */
+.bar{padding:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.sheet{background:var(--card);border-radius:28px;padding:10px 12px 10px 22px;box-shadow:0 0 0 1px var(--line),0 6px 24px rgba(40,30,70,.08)}
+.top .home{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-family:var(--font-display);font-weight:600;font-size:1.2rem;line-height:1.3;color:var(--ink);text-decoration:none}
+.top .home svg{width:32px;height:29px;flex:none}
+.logo-l{display:inline} .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-l{display:none} :root:not([data-theme="light"]) .logo-d{display:inline}}
+:root[data-theme="dark"] .logo-l{display:none} :root[data-theme="dark"] .logo-d{display:inline}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--wall);color:var(--ink);font:600 .94rem/1.3 var(--font-text);cursor:pointer}
+.share:hover{background:var(--wall2)}
+.share-said{font-size:.88rem;color:var(--ink-dim);text-align:right;padding:0 12px;overflow-wrap:anywhere}
+.share-said:not(:empty){padding-top:10px}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* ---- the front: the reading room fills it, the words stand on its wall ---- */
+.front{position:relative;overflow:clip;border-radius:32px;background:var(--wall);display:flex;flex-direction:column;isolation:isolate}
+.say{position:relative;z-index:1;padding:28px 24px 26px}
+.lib-portrait{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--card)}
+.lib-h1{font-family:var(--font-display);font-weight:600;font-size:clamp(38px,11vw,46px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 12px}
+.lib-lede{font-size:1.12rem;line-height:1.55;max-width:26rem}
+.scene{width:100%;height:auto;will-change:transform}
+.scene.wide{display:none}
+.scene-btn{position:absolute;right:14px;bottom:14px;z-index:2;min-height:44px;min-width:44px;padding:6px 18px;border:0;border-radius:999px;background:rgba(26,20,46,.84);color:#fdf8ff;font:600 .88rem/1.4 var(--font-text);cursor:pointer}
+@media (min-width:640px){.front{border-radius:40px} .scene.narrow{display:none} .scene.wide{display:block} .say{padding:40px 44px 28px}}
+@media (min-width:1040px) and (max-width:1199px){.scene.wide{margin-top:-120px}}
+/* below this the words would touch the readers, so the room stands under them */
+@media (min-width:1200px){
+  .front{min-height:700px}
+  .scene.wide{position:absolute;inset:0;height:100%}
+  .say{width:46%;padding:52px 0 0 56px}
+  .lib-portrait{width:84px;height:84px}
+  .lib-h1{font-size:64px;margin:20px 0 12px}
 }
-"""
-
-EXTRA = """
-main.lib{max-width:1040px;margin:0 auto}
-.lib .top{padding-top:22px}
-.draft{margin:0;padding:12px 20px 16px;background:var(--sample-wash);color:var(--sample);font-family:var(--font-mono);
-   font-size:.64rem;letter-spacing:.06em;line-height:1.5;text-align:center}
-"""
-
-# The footer's two toggles and the Khmer type (founder 2026-11-25).
-CSS_NEW = """
-/* ---- the footer's two toggles: one line, space between (founder 2026-11-25) ---- */
-.foot .foot-line{margin:0}
-.foot-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 0}
-.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;font-size:.78rem}
-.seg a,.seg button{padding:4px 11px;border-radius:999px;color:var(--ink-dim);text-decoration:none;background:none;border:0;
-   font:inherit;cursor:pointer;line-height:1.4}
-.seg a[aria-current="true"],.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.seg a:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ---- the five pairs: the book received on its own windowsill, beside the book given forward ---- */
+.pairs{display:grid;gap:44px;padding:36px 0 56px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0 20px;grid-template-areas:"recv" "fwd" "give"}
+.recv,.give{border-radius:28px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.recv{grid-area:recv;overflow:clip;display:flex;flex-direction:column}
+.spot{width:100%;height:auto;will-change:transform}
+.recv .txt{padding:18px 24px 24px}
+.pair .el{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--accent);margin:0 0 10px}
+.pair .el svg{flex:none}
+.lab{display:block;font-size:.88rem;color:var(--ink-dim);margin:0 0 2px}
+.recv b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.5rem;line-height:1.25}
+.recv .note{display:block;color:var(--ink-dim);margin-top:6px}
+.fwd{grid-area:fwd;justify-self:center;align-self:center;display:grid;place-items:center;width:52px;height:52px;margin:-12px 0;z-index:1;border-radius:50%;background:var(--shd);color:#3a2208}
+.fwd svg{transform:rotate(90deg)}
+.give{grid-area:give;display:block;padding:32px 24px 26px;color:inherit;text-decoration:none;background:var(--wall)}
+.bookcover{display:block;width:200px;max-width:100%;height:auto;margin:0 auto 24px;border-radius:6px;box-shadow:0 2px 4px rgba(20,16,30,.2),0 16px 32px rgba(20,16,30,.24)}
+.give h2{font-family:var(--font-display);font-weight:600;font-size:1.9rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance}
+.give .sub{font-family:var(--font-display);font-style:italic;font-size:1.16rem;line-height:1.4}
+.give .what{margin-top:14px}
+.give .when,.give .by{font-size:.94rem;margin-top:10px}
+.give .go{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:8px 20px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;line-height:1.4}
+a.give:hover .go{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){
+  .give{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;padding:32px}
+  .bookcover{width:100%;margin:0}
+}
+@media (min-width:1040px){
+  .pairs{gap:28px;padding:44px 0 64px}
+  .pair{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;grid-template-areas:"recv give"}
+  .fwd{grid-area:1/1/2/3;justify-self:start;margin:0;left:calc((100% - 20px)*5/12 - 16px);position:relative}
+  .fwd svg{transform:none}
+  .spot{flex:1;min-height:0}
+  .give{padding:36px 40px 36px 56px;gap:36px;grid-template-columns:220px minmax(0,1fr)}
+}
+/* ---- the foot of the page: the library's garden ---- */
+.garden{width:100%;height:210px}
+.low{background:var(--foot);color:#d9d0ec;padding:14px 0 40px}
+.foot{font-size:.94rem;text-align:center}
+.foot a{color:#e6dbff;text-underline-offset:3px}
+.foot .foot-line a{display:inline-block;padding:8px 0}
+.foot-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 0}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;font-size:.88rem}
+.seg a,.seg button{display:inline-flex;align-items:center;min-height:34px;padding:3px 13px;border-radius:999px;color:#d9d0ec;text-decoration:none;background:none;border:0;font:inherit;line-height:1.4;cursor:pointer}
+.seg a[aria-current="true"],.seg button[aria-pressed="true"]{background:#efe7ff;color:#241a3d}
+.low :is(a,button):focus-visible{outline-color:#efe7ff}
 .seg a:lang(km){font-family:var(--font-khmer)}
 .km-draft{margin:14px 0 0}
-/* ---- Khmer (2026-11-26): the site's Latin faces first and a Khmer face behind them, so a name or a title in Latin
-   keeps the English page's type. Khmer has no case and no italic, letter-spacing pulls its clusters apart, and its
-   stacked marks need more line height and a larger size than the English labels' small capitals ---- */
-:root{--font-khmer:"Noto Sans Khmer","Khmer Sangam MN","Khmer MN","Khmer OS Siemreap",sans-serif}
+@media (min-width:900px){.garden{height:300px}}
+/* ---- Khmer: the site's Latin faces first and a Khmer face behind them, so a name or a title in Latin keeps the English
+   page's type. Khmer has no case and no italic, letter-spacing pulls its clusters apart, and its stacked marks need room ---- */
 :root:lang(km){
   --font-display:"Newsreader","Noto Serif Khmer","Khmer Sangam MN",Georgia,serif;
   --font-text:"IBM Plex Sans","Noto Sans Khmer","Khmer Sangam MN",ui-sans-serif,system-ui,sans-serif;
   --font-mono:"IBM Plex Mono","Noto Sans Khmer","Khmer Sangam MN",ui-monospace,Menlo,monospace;
 }
 html:lang(km) body{line-height:1.8}
-html:lang(km) .top .home,html:lang(km) .pair .el,html:lang(km) .lab,html:lang(km) .share,html:lang(km) .share-said{
-   font-family:var(--font-text);letter-spacing:normal;text-transform:none}
+html:lang(km) .top .home{font-size:1rem;line-height:1.6}
+html:lang(km) .share{padding:8px 14px;font-size:.88rem}
+html:lang(km) .lib-h1{font-size:clamp(34px,9vw,40px);line-height:1.5;letter-spacing:normal;margin:12px 0 8px}
+html:lang(km) .lib-lede{font-size:1.04rem;line-height:1.85}
+html:lang(km) .recv b{font-size:1.24rem;line-height:1.65}
+html:lang(km) .give h2{font-size:1.5rem;line-height:1.6;letter-spacing:normal}
+html:lang(km) .give .sub{font-style:normal;font-size:1.06rem;line-height:1.7}
+@media (min-width:1200px){html:lang(km) .lib-h1{font-size:46px}}
 .nw{white-space:nowrap}
-html:lang(km) .top .home,html:lang(km) .pair .el{font-size:.86rem}
-html:lang(km) .lab{font-size:.76rem}
-html:lang(km) .share{font-size:.8rem}
-html:lang(km) .lib-lede{line-height:1.85}
-html:lang(km) .recv b{line-height:1.6}
-html:lang(km) .give .sub{font-style:normal;line-height:1.7}
+/* ---- what moves is what would: leaves, a curtain, a flame, a sleeping dog's tail. Nothing under reduced motion ---- */
+@media (prefers-reduced-motion:no-preference){
+  .sway{animation:l-sway 7s ease-in-out calc(var(--k)*-1.1s) infinite}
+  .front .lit{animation:l-lit 6s ease-in-out infinite}
+  .front .beam{animation:l-beam 9s ease-in-out infinite}
+  .tail{animation:l-tail 6s ease-in-out infinite}
+  .flap{animation:l-flap 7s ease-in-out infinite;transform-box:fill-box;transform-origin:0 0}
+  .flame{animation:l-flame 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .bob{animation:l-bob 6s ease-in-out infinite}
+  .flow{animation:l-flow 11s ease-in-out infinite}
+  .lift{animation:l-lift 8s ease-in-out infinite}
+  .still *{animation-play-state:paused!important}
+}
+@media (prefers-reduced-motion:reduce){.scene-btn{display:none}}
+@keyframes l-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes l-lit{0%,100%{opacity:calc(var(--lamp)*.86)}50%{opacity:var(--lamp)}}
+@keyframes l-beam{0%,100%{opacity:calc(var(--beam)*.72)}50%{opacity:var(--beam)}}
+@keyframes l-tail{0%,62%,100%{transform:rotate(0)}76%{transform:rotate(-11deg)}88%{transform:rotate(6deg)}}
+@keyframes l-flap{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(1.12) skewY(1.6deg)}}
+@keyframes l-flame{0%,100%{transform:scale(1,1)}40%{transform:scale(.94,1.08)}70%{transform:scale(1.04,.95)}}
+@keyframes l-bob{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,3px)}}
+@keyframes l-flow{0%,100%{transform:translate(-9px,0)}50%{transform:translate(9px,0)}}
+@keyframes l-lift{0%,100%{transform:translate(0,0)}50%{transform:translate(9px,-8px)}}
 """
 
+# Terms and Privacy (scripts/legal-pages.mjs --css /legal.css): the same look for the two pages this file does not write.
+# Those pages carry no theme toggle, so they follow the device.
+LEGAL_CSS = '''/* Written by scripts/build-site.py: edit that, never this file. Terms and Privacy; the pictures are scripts/reading_room.py's. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,600&display=swap");
+:root{color-scheme:light dark;--page:#fcfbfe;--card:#ffffff;--ink:#16141c;--dim:#55515f;--line:#e2deea;--band:#fdeccb;--band-ink:#5a3c05;--link:#5f4596;--foot:#2a1f45;--terms:url(/art/terms-day.svg);--privacy:url(/art/privacy-day.svg)}
+@media (prefers-color-scheme:dark){:root{--page:#0f0e14;--card:#1b1924;--ink:#f3f1f7;--dim:#b3aebe;--line:#35323f;--band:#45361f;--band-ink:#ffe0a3;--link:#c4b0ea;--foot:#130e22;--terms:url(/art/terms-night.svg);--privacy:url(/art/privacy-night.svg)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 "IBM Plex Sans",system-ui,sans-serif;border-bottom:56px solid var(--foot);min-height:100vh}
+main{max-width:1360px;margin:0 auto;padding:12px clamp(8px,3vw,40px) 72px}
+main>*{max-width:632px;margin-left:auto;margin-right:auto}
+main>:not(.crumb){width:calc(100% - 32px)}
+.crumb{max-width:none;margin:0 0 12px;font-weight:600}
+.crumb::after{content:"";display:block;height:230px;margin-top:12px;border-radius:32px;background:var(--terms) center/cover;will-change:transform}
+:root:has(link[rel="canonical"][href$="/privacy/"]) .crumb::after{background-image:var(--privacy)}
+.crumb a{display:flex;align-items:center;min-height:64px;padding:0 22px;border-radius:28px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px var(--line)}
+.draft-band{margin-top:36px;margin-bottom:10px;padding:14px 20px;border-radius:20px;background:var(--band);color:var(--band-ink);font-size:14px;line-height:1.5}
+.ai-line,.legal-versions{color:var(--dim);font-size:14px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:40px;letter-spacing:-.02em;margin:28px 0 14px} h2{font-size:28px;margin:48px 0 12px} h3{font-size:20px;margin:28px 0 8px}
+a{color:var(--link);text-underline-offset:3px} li{margin:6px 0} code{font-size:.92em;overflow-wrap:anywhere} p,li{overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px} th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.legal-versions{margin-top:48px;padding-top:18px;border-top:1px solid var(--line)} .legal-versions a{display:inline-block;padding:6px 0}
+@media (max-width:560px){table,thead,tbody,tr,th,td{display:block} thead{display:none} td{border-width:0 0 1px} tr{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden}}
+@media (min-width:640px){.crumb::after{height:340px;border-radius:40px}}
+@media (min-width:1040px){.crumb::after{height:420px}}
+'''
+
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;'
-         '0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">')
+         '0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap">')
 # The Khmer page adds a Khmer face for each Latin one (Noto, OFL); the English page loads none (its one Khmer word, the
 # toggle's ខ្មែរ, falls back to the system's Khmer face).
-FONTS_KM = FONTS.replace("&display=swap", "&family=Noto+Sans+Khmer:wght@400;500&family=Noto+Serif+Khmer:wght@400;500"
+FONTS_KM = FONTS.replace("&display=swap", "&family=Noto+Sans+Khmer:wght@400;600&family=Noto+Serif+Khmer:wght@400;600"
                                           "&display=swap")
 assert FONTS_KM != FONTS
 
@@ -614,7 +557,7 @@ def words(b, lang):
 # Kept on one line wherever the page SHOWS them (never in an attribute, the head or the markup): his name, and a word
 # ending in the repetition sign ៗ, which Safari (iOS 17 and 26) breaks BEFORE, leaving ៗ at the start of a line —
 # Chrome does not, so only the /safari run shows it (2026-11-26; the span seen holding on iOS 17.0 and 26.5).
-KEEP_TOGETHER = (NAME_KM, "នីមួយៗ")
+KEEP_TOGETHER = (NAME_KM, "នីមួយៗ", "Thon Ly")
 
 
 def nw(s):
@@ -633,8 +576,16 @@ def share_button(lang):
 
 
 def library_head(lang):
-    return ('<div class="lib-head"><img class="lib-portrait" src="%s" alt="%s" width="104" height="104">'
-            '<h1 class="lib-h1">%s</h1></div>' % (PORTRAIT, W["portrait_alt"][lang], W["h1"][lang]))
+    """The front: the reading room, the words on its wall, and the button that stops it."""
+    return ('<div class="front"><div class="say"><img class="lib-portrait" src="%s" alt="%s" width="104" height="104">'
+            '<h1 class="lib-h1">%s</h1><p class="lib-lede">%s</p></div>%s'
+            '<button class="scene-btn" type="button" data-scene data-pause="%s" data-play="%s">%s</button></div>'
+            % (PORTRAIT, W["portrait_alt"][lang], W["h1"][lang], nw(W["lede"][lang]), ROOM.scene(),
+               W["pause"][lang], W["play"][lang], W["pause"][lang]))
+
+
+ARROW = ('<svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" '
+         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def library_html(lang):
@@ -650,10 +601,10 @@ def library_html(lang):
                  % (book_cover(b["el"], lang, 172), W["given"][lang], h2, sub, nw(t["what"]), when, nw(t["by"])))
         give = ('<a class="give" href="%s">%s<span class="go">%s &rarr;</span></div></a>'
                 % (RECORD % b["repo"], inner, W["read_record"][lang]))
-        out.append('<section class="pair"><div class="el">%s<span>%s</span></div>'
-                   '<div class="recv"><span class="lab">%s</span><b>%s</b><span class="note">%s</span></div>'
-                   '<span class="fwd" aria-hidden="true">&rarr;</span>%s</section>'
-                   % (glyph(b["el"]), EL[b["el"]][lang], W["received"][lang], nw(t["received"]), nw(t["note"]), give))
+        out.append('<section class="pair"><div class="recv">%s<div class="txt"><div class="el">%s<span>%s</span></div>'
+                   '<span class="lab">%s</span><b>%s</b><span class="note">%s</span></div></div>'
+                   '<span class="fwd" aria-hidden="true">%s</span>%s</section>'
+                   % (ROOM.SPOT[b["el"]](), glyph(b["el"]), EL[b["el"]][lang], W["received"][lang], nw(t["received"]), nw(t["note"]), ARROW, give))
     return "\n".join(out)
 
 
@@ -729,6 +680,21 @@ BODY_JS = """
     });
   });
 })();
+// The drawings move by themselves, rest when out of sight, and the one button stops them all. Nothing is stored or sent.
+(function () {
+  var page = document.documentElement, b = document.querySelector('[data-scene]'), paused = false;
+  if (!b) return;
+  b.addEventListener('click', function () {
+    paused = !paused;
+    page.classList.toggle('still', paused);
+    b.textContent = b.getAttribute(paused ? 'data-play' : 'data-pause');
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { x.target.classList.toggle('still', !x.isIntersecting); });
+  });
+  document.querySelectorAll('.front, .recv, .end').forEach(function (x) { seen.observe(x); });
+})();
 """
 
 PAGE = """<!doctype html>
@@ -762,15 +728,19 @@ PAGE = """<!doctype html>
 <style>%(css)s</style>
 </head>
 <body>
-<div class="page">
+<div class="wrap">
+<header class="bar"><div class="sheet"><div class="top"><a class="home" href="%(home)s"><svg class="body-logo" viewBox="3 7 92 84" aria-hidden="true"><g class="logo-l"><g fill="#0c8fd0"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#0c8fd0" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g><g class="logo-d"><g fill="#38bdf8"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g></svg><span>%(site)s</span></a>%(share)s</div></div>
+<p class="share-said" id="share-said" aria-live="polite"></p></header>
 <main class="lib">
-<div class="top"><a class="home" href="%(home)s"><svg class="body-logo" viewBox="3 7 92 84" style="display:inline-block;vertical-align:-.55em;margin-right:.7em;width:2.08em;height:1.9em" aria-hidden="true"><g style="display:var(--bl-l,inline)"><g fill="#0c8fd0"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#0c8fd0" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g><g style="display:var(--bl-d,none)"><g fill="#38bdf8"><circle cx="26.5" cy="16.5" r="7.5"/><circle cx="60" cy="16.5" r="7.5"/><circle cx="88" cy="16.5" r="7.5"/></g><path fill="none" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" d="M9 36H44M26.5 36V85M60 36V85M88 36V85M60 57H88"/></g></svg>%(site)s</a>%(share)s</div>
-<p class="share-said" id="share-said" aria-live="polite"></p>
 %(head)s
-<p class="lib-lede">%(lede)s</p>
+<div class="pairs">
 %(pairs)s
-<footer class="foot"><p class="foot-line">%(foot)s</p>%(tools)s%(draftmark)s</footer>
+</div>
 </main>
+</div>
+<div class="end">
+%(garden)s
+<div class="low"><div class="wrap"><footer class="foot"><p class="foot-line">%(foot)s</p>%(tools)s%(draftmark)s</footer></div></div>
 </div>
 <script>%(script)s</script>
 </body>
@@ -896,8 +866,8 @@ def render(lang):
         locale="km_KH" if km else "en_US", locale_alt="en_US" if km else "km_KH", og_alt=W["og_alt"][lang],
         draftnote=("<!-- Khmer: OUR DRAFT of /index.html, awaiting a native reader (/khmer-review). Translated %s. "
                    "Written by scripts/build-site.py: edit that, never this file. -->\n" % TRANSLATED) if km else "",
-        headjs=HEAD_JS, jsonld=jsonld(lang), fonts=FONTS_KM if km else FONTS, css=CSS + EXTRA + CSS_NEW,
-        share=share_button(lang), head=library_head(lang), lede=nw(W["lede"][lang]), pairs=library_html(lang),
+        headjs=HEAD_JS, jsonld=jsonld(lang), fonts=FONTS_KM if km else FONTS, css=CSS, garden=ROOM.foot(),
+        share=share_button(lang), head=library_head(lang), pairs=library_html(lang),
         foot=W["foot"][lang], tools=foot_tools(lang),
         draftmark='<p class="km-draft" lang="km">%s</p>' % DRAFT_KM if km else "",
         script=BODY_JS % dict(title=j("site"), copy_this=j("copy_this"), copied=j("copied")))
@@ -907,7 +877,7 @@ def outputs():
     apply_reviewed()
     check_words()
     return {"index.html": render("en"), "km/index.html": render("km"), "robots.txt": ROBOTS, "sitemap.xml": sitemap(),
-            "llms.txt": llms_txt()}
+            "llms.txt": llms_txt(), "legal.css": LEGAL_CSS, **ROOM.files()}
 
 
 if __name__ == "__main__":
