@@ -177,6 +177,18 @@ async function page(lang, width) {
     check((await ev(`document.querySelector('link[rel=canonical]').href`)) === "https://book.thonly.org" + L.path, `canonical is this page`);
 
     // ---- the footer's two toggles: one line, space between
+    // the drawings: they move, the one button stops all of them, and each is hidden from a screen reader (the words say it)
+    const mv = `document.getAnimations().filter(a => a.playState === 'running').length`;
+    await ev(`document.querySelector('.front').scrollIntoView(); true`); await sleep(400);
+    const m0 = await ev(mv), said0 = await ev(`document.querySelector('[data-scene]').textContent`);
+    await ev(`document.querySelector('[data-scene]').click(); true`); await sleep(200);
+    const m1 = await ev(mv), said1 = await ev(`document.querySelector('[data-scene]').textContent`);
+    await ev(`document.querySelector('[data-scene]').click(); true`); await sleep(200);
+    const m2 = await ev(mv);
+    check(m0 > 5 && m1 === 0 && m2 > 5 && said0 !== said1, `the scene moves, ${said0} stops everything, ${said1} starts it again (${m0} · ${m1} · ${m2})`);
+    const loose = await ev(`[...document.querySelectorAll('svg.scene, svg.spot, svg.garden')].filter(s => s.getAttribute('aria-hidden') !== 'true').length`);
+    const spots = await ev(`document.querySelectorAll('section.pair .recv svg.spot').length`);
+    check(loose === 0 && spots === 5, `a windowsill for each book received, every scene drawing hidden from a screen reader (${spots}, ${loose} not hidden)`);
     const ft = await ev(`(() => { const f = document.querySelector('footer.foot'), cs = getComputedStyle(f), r = f.getBoundingClientRect();
         const l = document.querySelector('.foot-tools nav.seg').getBoundingClientRect(), t = document.querySelector('.foot-tools [role=group].seg').getBoundingClientRect();
         const left = r.left + parseFloat(cs.paddingLeft), right = r.right - parseFloat(cs.paddingRight);
@@ -298,6 +310,11 @@ async function machine(ev, lang) {
     check(!PENDING.test(ld[0] || "") && !/creativeWorkStatus/.test(ld[0] || ""), `named, never pending: no status in the markup`);
     if (lang !== "en") return;
     const get = async (p) => { const r = await fetch(BASE + p); return [r.status, await r.text()]; };
+    for (const doc of ["terms", "privacy"]) {
+        const [st, h] = await get(`/${doc}/`), [cs, css] = await get("/legal.css");
+        const art = await Promise.all(["day", "night"].map(async (x) => (await get(`/art/${doc}-${x}.svg`))[0]));
+        check(st === 200 && cs === 200 && h.includes('href="/legal.css"') && css.includes(`/art/${doc}-day.svg`) && art.every((x) => x === 200), `/${doc}/ wears the site's look, its two pictures served (${art})`);
+    }
     const [rs, robots] = await get("/robots.txt");
     const groups = [];
     let g = null, ua = false;

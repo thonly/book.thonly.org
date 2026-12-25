@@ -34,12 +34,14 @@ plain = lambda x: html.unescape(x)
 # Where each word appears, in both languages (the page is public: a place, never a design note).
 TOP = [("site", "the site's name, top left, and the tab's title", "ឈ្មោះគេហទំព័រ ខាងលើផ្នែកខាងឆ្វេង និងចំណងជើងផ្ទាំង"),
        ("share", "the button, top right", "ប៊ូតុង ខាងលើផ្នែកខាងស្តាំ"),
-       ("h1", "the page's title, beside the portrait", "ចំណងជើងទំព័រ នៅក្បែររូបភាព"),
+       ("h1", "the page's title, under the portrait", "ចំណងជើងទំព័រ នៅក្រោមរូបភាព"),
        ("lede", "the paragraph under the title", "កថាខណ្ឌនៅក្រោមចំណងជើង"),
        ("received", "the small label above each book received", "ស្លាកតូចនៅពីលើសៀវភៅដែលបានទទួលនីមួយៗ"),
        ("given", "the small label above each book given forward", "ស្លាកតូចនៅពីលើសៀវភៅដែលផ្តល់បន្តនីមួយៗ"),
        ("read_record", "the link at the bottom of each book's card", "តំណនៅខាងក្រោមកាតសៀវភៅនីមួយៗ"),
-       ("placeholder", "the small line under each drawn cover", "បន្ទាត់តូចនៅក្រោមគម្របដែលគូរនីមួយៗ")]
+       ("placeholder", "the small line under each drawn cover", "បន្ទាត់តូចនៅក្រោមគម្របដែលគូរនីមួយៗ"),
+       ("pause", "the button on the drawing at the top: it stops the movement", "ប៊ូតុងនៅលើគំនូរខាងលើ៖ វាបញ្ឈប់ចលនា"),
+       ("play", "the same button, once the drawing is stopped", "ប៊ូតុងដដែល ពេលគំនូរឈប់ហើយ")]
 FOOT = [("foot", "the footer's first line", "បន្ទាត់ទីមួយនៃបាតកថា"),
         ("auto", "the footer, the light and dark switch: follow this device", "បាតកថា កុងតាក់ភ្លឺ និងងងឹត៖ តាមឧបករណ៍នេះ"),
         ("light", "the footer, the light and dark switch", "បាតកថា កុងតាក់ភ្លឺ និងងងឹត"),
@@ -81,8 +83,8 @@ def sheet():
     groups = [{"name": "1 · The top of the page", "name_km": "១ · ផ្នែកខាងលើនៃទំព័រ",
                "entries": [entry("w." + k, S.W[k]["en"], S.W[k]["km"], n, nk) for k, n, nk in TOP]}]
     for i, b in enumerate(S.LIBRARY):
-        es = [entry("el." + b["el"], S.EL[b["el"]]["en"], S.EL[b["el"]]["km"], "the pair's element, at its left",
-                    "ធាតុនៃគូនេះ នៅខាងឆ្វេង")]
+        es = [entry("el." + b["el"], S.EL[b["el"]]["en"], S.EL[b["el"]]["km"], "the pair's element, under the picture",
+                    "ធាតុនៃគូនេះ នៅក្រោមគំនូរ")]
         for f, n, nk in FIELDS:
             if f in b["km"]:
                 es.append(entry("book.%s.%s" % (b["el"], f), ENGLISH_EDITION if f == "edition" else b[f], b["km"][f], n, nk))
