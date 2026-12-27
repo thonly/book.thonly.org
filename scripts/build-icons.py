@@ -3,10 +3,11 @@
 
     python3 scripts/build-icons.py      # writes icon.svg · apple-touch-icon.png · favicon.ico at the site root
 
-Drawn by MA's shared tool, .claude/lib/logos/icons.py, from brand.333.eco/logos, and stamped as it writes them (register M-0074).
+Made by MA's shared tools, .claude/lib/logos/icons.py and app-icon.py, from brand.333.eco/logos, and stamped as it writes them (register M-0074).
 """
 import os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-subprocess.run([sys.executable, os.path.join(ROOT, "..", "..", "..", ".claude", "lib", "logos", "icons.py"), "thonly", ROOT,
-                "icon.svg=svg", "apple-touch-icon.png=180", "favicon.ico=ico"], check=True, env={**os.environ, "HOST": "https://book.thonly.org/"})
+LIB, ENV = os.path.join(ROOT, "..", "..", "..", ".claude", "lib", "logos"), {**os.environ, "HOST": "https://book.thonly.org/"}
+subprocess.run([sys.executable, os.path.join(LIB, "icons.py"), "thonly", ROOT, "icon.svg=svg", "favicon.ico=ico"], check=True, env=ENV)
+subprocess.run([sys.executable, os.path.join(LIB, "app-icon.py"), "thonly", ROOT], check=True, env=ENV)   # the home-screen picture: brand.333.eco/logos/social (/build Default 38)
