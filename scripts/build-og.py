@@ -10,7 +10,7 @@ was checked string-identical to the one demo/build-og.py drew before the move; t
 The card: the reading room by day, the five drawn covers standing on its sill. No person in it. Chrome needs the network
 for the fonts; offline it renders the fallback stack and looks wrong without erroring — check the image before publishing.
 ⭐ THE GENERATOR STAMPS ITS OWN OUTPUT (/media): a card rebuilt without the stamp is an undeclared file the next commit
-would (rightly) refuse. It is drawn from the site's own tokens by headless Chrome: no AI in the image itself.
+would (rightly) refuse. It is drawn from the site's own tokens by headless Chrome: the drawing is code that AI wrote, so its label says `composite`.
 """
 import importlib.util, io, os, subprocess, sys, tempfile
 
@@ -61,8 +61,8 @@ def main():
                         "--window-size=1200,630", "--virtual-time-budget=4000", "--screenshot=" + out, "file://" + src],
                        check=True, capture_output=True)
     print("og.png %d bytes" % os.path.getsize(out))
-    subprocess.run(["python3", STAMP, out, "--source", "drawn", "--rights", "cc0", "--register", "M-0009",
-                    "--disclosure", "https://book.thonly.org/",
+    subprocess.run(["python3", STAMP, out, "--source", "composite", "--rights", "cc0", "--register", "M-0009",
+                    "--disclosure", "in this file's own label",
                     "--note", "the library's link-preview card, drawn from the site's own tokens and covers"],
                    check=True, capture_output=True)
 
